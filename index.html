@@ -1,1158 +1,1778 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eduardo Camavinga | #6 Real Madrid & Francia</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Montserrat & Plus Jakarta Sans -->
+    <title>:: XIP_UTIEL 2000 :: Videojuegos, Trueque & Cyber [Utiel - Valencia]</title>
+    
+    <!-- Google Fonts para estética Y2K / Cyber / Pixel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome para iconos deportivos y trofeos -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['"Montserrat"', 'sans-serif'],
-                    },
-                    colors: {
-                        madrid: {
-                            navy: '#0A1128',
-                            dark: '#050914',
-                            card: '#111B36',
-                            gold: '#FEBE10',
-                            goldLight: '#FFE082',
-                            blue: '#00529F',
-                        },
-                        france: {
-                            blue: '#002395',
-                            red: '#ED2939',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
 
     <style>
-        /* Estilos personalizados para animaciones y efectos visuales */
+        /* ==========================================================================
+           ESTILOS GLOBALES Y VARIABLES Y2K / CYBERCORE LIQUID CHROME
+           ========================================================================== */
+        :root {
+            --bg-dark: #030d24;
+            --bg-panel: rgba(8, 19, 44, 0.78);
+            --bg-metal: rgba(18, 38, 78, 0.85);
+            --cyan-neon: #80f5ff;
+            --electric-blue: #0066ff;
+            --chrome-silver: #e6f2ff;
+            --acid-green: #39ff14;
+            --orange-neon: #ff7b00;
+            --purple-cyber: #b829ea;
+            --text-main: #eaf6ff;
+            --text-dim: #9ec5eb;
+            --border-light: #a8d4ff;
+            --border-dark: #061533;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            background-color: #050914;
-            color: #F8FAFC;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Share Tech Mono', monospace;
+            line-height: 1.45;
             overflow-x: hidden;
-        }
-
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #FFF3C4 0%, #FEBE10 50%, #D99B00 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-bg-pattern {
+            /* Fondo base azul cobalto profundo a cian luminoso */
             background-image: 
-                radial-gradient(circle at 80% 20%, rgba(254, 190, 16, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 15% 75%, rgba(0, 82, 159, 0.25) 0%, transparent 50%),
-                linear-gradient(to bottom, rgba(10, 17, 40, 0.85), #050914);
-        }
-
-        /* Animación de aparición al hacer scroll */
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Tarjetas Flip 3D para datos curiosos */
-        .flip-card {
-            perspective: 1000px;
-        }
-        .flip-card-inner {
+                radial-gradient(circle at 22% 18%, rgba(128, 245, 255, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 78% 72%, rgba(0, 102, 255, 0.45) 0%, transparent 55%),
+                linear-gradient(135deg, #020a1f 0%, #062563 48%, #0066ff 85%, #38b6ff 100%);
+            min-height: 100vh;
             position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
-            transform-style: preserve-3d;
-        }
-        .flip-card.flipped .flip-card-inner,
-        .flip-card:hover .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-        .flip-card-front, .flip-card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            border-radius: 1rem;
-        }
-        .flip-card-back {
-            transform: rotateY(180deg);
         }
 
-        /* Línea tricolor sutil (Francia) + Dorado (Real Madrid) */
-        .tricolor-bar {
-            background: linear-gradient(90deg, #002395 0%, #002395 33%, #FFFFFF 33%, #FFFFFF 66%, #ED2939 66%, #ED2939 100%);
+        /* Lienzo fijo de cristal líquido cromado 3D Y2K */
+        #y2k-chrome-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            display: block;
+        }
+
+        /* Efecto Scanlines CRT sutil */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 10, 28, 0.22) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        /* Scrollbar personalizada estilo Windows 2000 / Chrome Y2K */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040e24;
+            border-left: 1px solid var(--border-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #b8dcff, #3b6ea5 50%, #163366);
+            border: 2px outset #e6f2ff;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--cyan-neon);
+        }
+
+        /* ==========================================================================
+           BORDES METÁLICOS CROMADOS Y PANELES TRANSLÚCIDOS Y2K
+           ========================================================================== */
+        .y2k-window {
+            background: var(--bg-panel);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 2px solid;
+            border-color: #e6f2ff #3a649c #264878 #c4e2ff;
+            box-shadow: 
+                0 6px 20px rgba(0, 12, 36, 0.65),
+                4px 4px 0px rgba(2, 10, 28, 0.8),
+                inset 0 1px 0 rgba(230, 242, 255, 0.45),
+                inset 0 0 18px rgba(128, 245, 255, 0.08);
+            margin-bottom: 18px;
+        }
+
+        .y2k-titlebar {
+            background: linear-gradient(90deg, #041d4d 0%, #0066ff 48%, #80f5ff 88%, #e6f2ff 100%);
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            padding: 5px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-shadow: 1px 1px 2px #020b24;
+            border-bottom: 2px solid #1c3d73;
+        }
+
+        .y2k-titlebar.orange {
+            background: linear-gradient(90deg, #591c00 0%, #cc4400 50%, #ff944d 90%, #ffe0cc 100%);
+        }
+
+        .y2k-titlebar.green {
+            background: linear-gradient(90deg, #083b00 0%, #1e8f08 55%, #39ff14 90%, #d4ffcc 100%);
+            color: #021200;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .window-controls span {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            background: linear-gradient(180deg, #f5faff, #a8c4e0);
+            color: #03122b;
+            font-family: monospace;
+            font-size: 11px;
+            line-height: 12px;
+            text-align: center;
+            border: 1px outset #ffffff;
+            margin-left: 2px;
+            cursor: default;
+        }
+
+        .y2k-content {
+            padding: 14px;
+        }
+
+        /* Botones estilo metálico cromado Y2K */
+        .btn-y2k {
+            background: linear-gradient(180deg, #4b74a8 0%, #1d3963 50%, #122647 100%);
+            color: var(--chrome-silver);
+            border: 2px outset #b8dcff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 7px 14px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.12s;
+            box-shadow: 2px 2px 0 #020b1f, inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+
+        .btn-y2k:hover {
+            background: linear-gradient(180deg, #80f5ff 0%, #0066ff 100%);
+            color: #fff;
+            border-color: #ffffff;
+            text-shadow: 0 0 8px #fff;
+        }
+
+        .btn-y2k:active {
+            border-style: inset;
+            transform: translate(1px, 1px);
+        }
+
+        .btn-y2k.active {
+            background: linear-gradient(180deg, #e6f2ff 0%, #80f5ff 100%);
+            color: #031538;
+            border-style: inset;
+            box-shadow: 0 0 12px var(--cyan-neon);
+        }
+
+        .btn-orange {
+            background: linear-gradient(180deg, #ff851a 0%, #b34700 100%);
+            color: #fff;
+            border: 2px outset #ffbb80;
+        }
+        .btn-orange:hover {
+            background: linear-gradient(180deg, #ffa34d 0%, #cc5200 100%);
+            box-shadow: 0 0 12px var(--orange-neon);
+        }
+
+        /* ==========================================================================
+           CABECERA Y BANNER CYBER-UTIEL
+           ========================================================================== */
+        .main-wrapper {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .top-status-bar {
+            background: rgba(4, 14, 34, 0.85);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid #8ec5ff;
+            padding: 5px 12px;
+            font-size: 0.85rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 10px rgba(0, 102, 255, 0.25);
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--acid-green);
+            box-shadow: 0 0 8px var(--acid-green);
+            margin-right: 6px;
+            animation: pulse 1.4s infinite;
+        }
+
+        .live-dot.closed {
+            background: var(--orange-neon);
+            box-shadow: 0 0 8px var(--orange-neon);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        header.cyber-banner {
+            background: linear-gradient(135deg, rgba(6, 20, 52, 0.86) 0%, rgba(0, 102, 255, 0.55) 50%, rgba(10, 32, 74, 0.88) 100%);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 3px ridge #c2e3ff;
+            padding: 18px 20px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 12px;
+            box-shadow: 0 0 28px rgba(128, 245, 255, 0.35), inset 0 1px 0 rgba(230, 242, 255, 0.6);
+        }
+
+        /* Adorno geométrico Y2K en cabecera */
+        header.cyber-banner::before {
+            content: "SYS_BOOT // UTIEL_NODE_46300 // LIQUID_CHROME_Y2K";
+            position: absolute;
+            top: 4px;
+            right: 10px;
+            font-size: 0.7rem;
+            color: rgba(230, 242, 255, 0.75);
+            letter-spacing: 2px;
+        }
+
+        .banner-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.8rem, 4vw, 2.9rem);
+            color: #ffffff;
+            text-shadow: 
+                0 0 12px var(--cyan-neon),
+                0 0 24px var(--electric-blue),
+                3px 3px 0px #041d4d;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        .logo-area .subtitle {
+            color: var(--cyan-neon);
+            font-family: 'VT323', monospace;
+            font-size: 1.35rem;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            text-shadow: 1px 1px 2px #020a1f;
+        }
+
+        .local-badge {
+            background: rgba(3, 12, 30, 0.88);
+            border: 2px dashed var(--cyan-neon);
+            padding: 8px 14px;
+            text-align: right;
+            transform: rotate(-1.5deg);
+            box-shadow: 0 0 14px rgba(0, 102, 255, 0.4);
+        }
+
+        .local-badge strong {
+            color: var(--orange-neon);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            display: block;
+        }
+
+        .local-badge span {
+            font-size: 0.85rem;
+            color: #fff;
+        }
+
+        /* Marquee estilo año 2000 */
+        .marquee-box {
+            background: rgba(2, 10, 26, 0.9);
+            border: 2px inset #8ec5ff;
+            padding: 6px 0;
+            margin-bottom: 16px;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            box-shadow: inset 0 0 12px rgba(0, 102, 255, 0.35);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marqueeScroll 28s linear infinite;
+            color: var(--cyan-neon);
+            font-family: 'VT323', monospace;
+            font-size: 1.3rem;
+            text-shadow: 0 0 6px rgba(128, 245, 255, 0.5);
+        }
+
+        .marquee-box:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* Navegación rápida por pestañas/anclas */
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            background: var(--bg-metal);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 8px;
+            border: 2px outset #b8dcff;
+        }
+
+        /* ==========================================================================
+           LAYOUT PRINCIPAL (2 COLUMNAS CLÁSICAS WEB 1.0)
+           ========================================================================== */
+        .layout-columns {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        @media (max-width: 860px) {
+            .layout-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================================================
+           REPRODUCTOR WINAMP FUNCIONAL (WEB AUDIO API)
+           ========================================================================== */
+        .winamp-body {
+            background: linear-gradient(180deg, #1a2c4d, #0d182e);
+            border: 2px inset #7ab4eb;
+            padding: 10px;
+            font-family: 'VT323', monospace;
+        }
+
+        .winamp-screen {
+            background: #020814;
+            border: 2px inset #4a78ad;
+            padding: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .winamp-timer {
+            color: var(--acid-green);
+            font-size: 1.9rem;
+            line-height: 1;
+            text-shadow: 0 0 6px var(--acid-green);
+            min-width: 68px;
+        }
+
+        .winamp-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .winamp-track-title {
+            color: var(--cyan-neon);
+            font-size: 1.15rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .winamp-specs {
+            color: var(--chrome-silver);
+            font-size: 0.9rem;
+        }
+
+        .visualizer-bars {
+            display: flex;
+            align-items: flex-end;
+            height: 28px;
+            gap: 2px;
+            background: #020917;
+            padding: 2px;
+            border: 1px solid #2e568a;
+        }
+
+        .v-bar {
+            width: 5px;
+            height: 4px;
+            background: linear-gradient(to top, #0066ff 0%, #80f5ff 65%, #ffffff 100%);
+            transition: height 0.08s ease;
+        }
+
+        .winamp-controls {
+            display: flex;
+            gap: 5px;
+            justify-content: space-between;
+        }
+
+        .winamp-btn {
+            flex: 1;
+            background: linear-gradient(180deg, #6b93c4 0%, #2b4a78 100%);
+            color: #fff;
+            border: 2px outset #cde6ff;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            padding: 5px 2px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .winamp-btn:active, .winamp-btn.playing {
+            border-style: inset;
+            color: var(--cyan-neon);
+            background: #0b1b36;
+        }
+
+        /* ==========================================================================
+           TABLA / CATÁLOGO DE VIDEOJUEGOS Y ALQUILER
+           ========================================================================== */
+        .catalog-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .y2k-input, .y2k-select {
+            background: rgba(3, 11, 28, 0.9);
+            color: var(--cyan-neon);
+            border: 2px inset #8ec5ff;
+            padding: 7px 10px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .y2k-input:focus, .y2k-select:focus {
+            border-color: #ffffff;
+            box-shadow: 0 0 10px rgba(128, 245, 255, 0.45);
+        }
+
+        .search-bar {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 12px;
+        }
+
+        .game-card {
+            background: rgba(6, 17, 40, 0.85);
+            border: 2px outset #8ec5ff;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.12s, box-shadow 0.12s;
+        }
+
+        .game-card:hover {
+            border-color: #ffffff;
+            background: rgba(12, 32, 72, 0.92);
+            box-shadow: 0 0 14px rgba(128, 245, 255, 0.35);
+        }
+
+        .console-tag {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            margin-bottom: 6px;
+            border: 1px solid #fff;
+        }
+
+        .tag-PS2 { background: #003791; color: #fff; border-color: #80f5ff; }
+        .tag-PS1 { background: #4a5568; color: #fff; border-color: #e6f2ff; }
+        .tag-DC  { background: #d9531e; color: #fff; border-color: #ffaa80; }
+        .tag-GBA { background: #3b1e78; color: #e0ccff; border-color: #a366ff; }
+        .tag-PC  { background: #005c3b; color: #39ff14; border-color: #39ff14; }
+
+        .game-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.92rem;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .game-meta {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .game-prices {
+            background: rgba(2, 9, 24, 0.85);
+            border: 1px dashed #5d94cc;
+            padding: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .price-buy {
+            color: var(--cyan-neon);
+            font-weight: bold;
+        }
+
+        .price-rent {
+            color: var(--orange-neon);
+        }
+
+        .stock-badge {
+            font-family: 'VT323', monospace;
+            font-size: 1.05rem;
+            text-align: center;
+            padding: 2px 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .stock-ok {
+            background: rgba(57, 255, 20, 0.16);
+            color: var(--acid-green);
+            border: 1px solid var(--acid-green);
+        }
+
+        .stock-last {
+            background: rgba(255, 123, 0, 0.22);
+            color: #ffbb33;
+            border: 1px solid #ffbb33;
+        }
+
+        .stock-rented {
+            background: rgba(255, 0, 68, 0.18);
+            color: #ff6688;
+            border: 1px solid #ff6688;
+        }
+
+        /* ==========================================================================
+           SIMULADOR DE TASACIÓN Y TRUEQUE
+           ========================================================================== */
+        .trade-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .trade-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--cyan-neon);
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+
+        .trade-result-panel {
+            background: rgba(2, 10, 26, 0.88);
+            border: 2px inset var(--cyan-neon);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .trade-amount {
+            font-family: 'VT323', monospace;
+            font-size: 2.8rem;
+            color: var(--acid-green);
+            text-shadow: 0 0 12px rgba(57, 255, 20, 0.65);
+            line-height: 1;
+            margin: 6px 0;
+        }
+
+        /* ==========================================================================
+           GUESTBOOK / LIBRO DE VISITAS RETRO
+           ========================================================================== */
+        .guestbook-entries {
+            max-height: 290px;
+            overflow-y: auto;
+            background: rgba(3, 11, 28, 0.88);
+            border: 2px inset #8ec5ff;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .gb-entry {
+            border-bottom: 1px dashed #3d6aa3;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+        }
+
+        .gb-entry:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .gb-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--orange-neon);
+            margin-bottom: 3px;
+        }
+
+        .gb-nick {
+            font-weight: bold;
+            color: var(--cyan-neon);
+        }
+
+        .gb-msg {
+            font-size: 0.92rem;
+            color: #eef7ff;
+        }
+
+        /* ==========================================================================
+           CONTADOR DE VISITAS Y FOOTER WEB 1.0
+           ========================================================================== */
+        .hit-counter {
+            background: #020814;
+            border: 2px inset #8ec5ff;
+            padding: 6px 12px;
+            display: inline-block;
+            font-family: 'VT323', monospace;
+            font-size: 1.5rem;
+            color: #ff2a2a;
+            letter-spacing: 3px;
+            text-shadow: 0 0 6px #ff0000;
+        }
+
+        .web-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .badge-88x31 {
+            width: 88px;
+            height: 31px;
+            border: 1px outset #e6f2ff;
+            font-family: 'VT323', monospace;
+            font-size: 12px;
+            line-height: 13px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        /* Notificación flotante tipo mensaje de sistema (sin alert()) */
+        #sys-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(6, 20, 48, 0.94);
+            backdrop-filter: blur(6px);
+            border: 2px outset var(--cyan-neon);
+            color: #fff;
+            padding: 12px 16px;
+            box-shadow: 4px 4px 0 #020a1f, 0 0 15px rgba(128, 245, 255, 0.35);
+            z-index: 10000;
+            display: none;
+            max-width: 320px;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-madrid-gold selection:text-madrid-dark">
+<body>
 
-    <!-- ==================== NAVEGACIÓN ==================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-madrid-dark/80 backdrop-blur-md border-b border-white/10">
-        <!-- Franja superior sutil tricolor -->
-        <div class="h-1 w-full tricolor-bar opacity-80"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Logo / Marca Personal -->
-                <a href="#inicio" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-madrid-gold to-amber-600 flex items-center justify-center text-madrid-dark font-display font-black text-xl shadow-lg shadow-madrid-gold/20 group-hover:scale-105 transition-transform">
-                        EC6
-                    </div>
-                    <div>
-                        <span class="font-display font-extrabold tracking-wider text-white text-base sm:text-lg block leading-none">CAMAVINGA</span>
-                        <span class="text-[11px] uppercase tracking-[0.2em] text-madrid-gold font-semibold">Madrid • France</span>
-                    </div>
-                </a>
+<!-- LIENZO DE FONDO 3D CRISTAL LÍQUIDO CROMADO Y2K -->
+<canvas id="y2k-chrome-bg"></canvas>
 
-                <!-- Enlaces Desktop -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
-                    <a href="#inicio" class="hover:text-madrid-gold transition-colors py-2">Inicio</a>
-                    <a href="#biografia" class="hover:text-madrid-gold transition-colors py-2">Biografía</a>
-                    <a href="#trayectoria" class="hover:text-madrid-gold transition-colors py-2">Trayectoria</a>
-                    <a href="#palmares" class="hover:text-madrid-gold transition-colors py-2">Palmarés</a>
-                    <a href="#estadisticas" class="hover:text-madrid-gold transition-colors py-2">Estadísticas</a>
-                    <a href="#trivia" class="hover:text-madrid-gold transition-colors py-2">Trivia</a>
-                    <a href="realmadrid.html" class="px-4 py-2 rounded-full bg-gradient-to-r from-madrid-gold to-amber-500 text-madrid-dark hover:shadow-lg hover:shadow-madrid-gold/30 font-display font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5">
-                        <i class="fas fa-crown"></i> Real Madrid CF →
-                    </a>
-                </nav>
-
-                <!-- Botón Menú Móvil -->
-                <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-madrid-gold focus:outline-none">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
+<div class="main-wrapper">
+    <!-- BARRA SUPERIOR DE ESTADO EN VIVO -->
+    <div class="top-status-bar">
+        <div>
+            <span id="store-dot" class="live-dot"></span>
+            <strong id="store-status-text" style="color: var(--acid-green);">COMPROBANDO HORARIO DE UTIEL...</strong>
         </div>
+        <div style="color: var(--cyan-neon);">
+            📍 C/ Real, 24 (Junto a la Alameda) · 46300 Utiel, Valencia · Tel: 96 217 XX XX
+        </div>
+    </div>
 
-        <!-- Menú Desplegable Móvil -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-madrid-navy border-b border-white/10 px-4 pt-2 pb-6 space-y-1">
-            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Inicio</a>
-            <a href="#biografia" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Biografía</a>
-            <a href="#trayectoria" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Trayectoria</a>
-            <a href="#palmares" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Palmarés</a>
-            <a href="#estadisticas" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Estadísticas</a>
-            <a href="#estilo" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Estilo de Juego</a>
-            <a href="#trivia" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Momentos Icónicos & Trivia</a>
-            <a href="realmadrid.html" class="mobile-link block px-4 py-3.5 rounded-xl text-base font-display font-bold text-madrid-dark bg-gradient-to-r from-madrid-gold to-amber-500 mt-3 text-center shadow-lg">
-                <i class="fas fa-crown mr-1.5"></i> Explorar Real Madrid CF →
-            </a>
+    <!-- CABECERA PRINCIPAL -->
+    <header class="cyber-banner">
+        <div class="banner-grid">
+            <div class="logo-area">
+                <h1>XIP_UTIEL 2000</h1>
+                <div class="subtitle">&gt;&gt; RETR0-SYSTEMS // COMPRA-VENTA · ALQUILER · TALLER · CYBER &lt;&lt;</div>
+            </div>
+            <div class="local-badge">
+                <strong>★ EDICIÓN FERIA Y VENDIMIA ★</strong>
+                <span>¡Alquiler Finde: 3€ (Vie a Lun)!</span><br>
+                <span style="color: var(--cyan-neon); font-size: 0.78rem;">Torneos Viernes 18:00h en el local</span>
+            </div>
         </div>
     </header>
 
-    <!-- ==================== SECCIÓN HERO ==================== -->
-    <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 hero-bg-pattern overflow-hidden">
-        <!-- Número gigante decorativo de fondo -->
-        <div aria-hidden="true" class="pointer-events-none select-none absolute -right-10 top-1/2 -translate-y-1/2 font-display font-black text-[22rem] sm:text-[30rem] lg:text-[38rem] leading-none text-white/[0.025]">
-            6
+    <!-- MARQUEE / TELETIPO CLÁSICO -->
+    <div class="marquee-box">
+        <div class="marquee-content">
+            +++ BIENVENIDOS A LA WEB OFICIAL DE XIP_UTIEL 2000 +++ ESTE VIERNES TORNEO DE TEKKEN 3 Y PES 6 EN PANTALLA GRANDE (INSCRIPCIÓN 2€ CON REFRESCO) +++ AJUSTAMOS LENTES DE PS1 Y PS2 EN 24H +++ RECIBIDAS HOBBY CONSOLAS Y PLAYMANÍA DEL MES +++ TRAE TUS JUEGOS VIEJOS DE DREAMCAST O GBA Y TE DAMOS VALE EN TIENDA +++ ¡NO COMPRES EN VALENCIA CAPITAL TENIÉNDOLO EN UTIEL! +++
         </div>
+    </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Columna Izquierda: Información Principal -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <!-- Badges Club & Selección -->
-                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-madrid-gold/40 text-madrid-gold text-xs font-bold uppercase tracking-wider">
-                            <i class="fas fa-crown"></i> Real Madrid C.F. • Dorsal #6
-                        </span>
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-france-blue/40 border border-blue-400/30 text-blue-200 text-xs font-semibold uppercase tracking-wider">
-                            <span class="w-2 h-2 rounded-full bg-france-red"></span> Selección de Francia
-                        </span>
-                    </div>
+    <!-- BARRA DE NAVEGACIÓN RÁPIDA -->
+    <nav class="nav-bar">
+        <a href="#catalogo" style="text-decoration: none;"><button class="btn-y2k">📀 Catálogo y Alquiler</button></a>
+        <a href="#tasador" style="text-decoration: none;"><button class="btn-y2k">♻️ Tasador / Trueque</button></a>
+        <a href="#taller" style="text-decoration: none;"><button class="btn-y2k">🔧 Taller & Torneos</button></a>
+        <a href="#guestbook" style="text-decoration: none;"><button class="btn-y2k">✍️ Libro de Visitas</button></a>
+    </nav>
 
-                    <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] uppercase">
-                        <span class="block text-white">Eduardo</span>
-                        <span class="block gold-gradient-text">Camavinga</span>
-                    </h1>
-
-                    <p class="text-slate-300 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Energía inagotable, elegancia técnica y versatilidad total. De refugiado en Angola a conquistar Europa con el <strong class="text-white">Real Madrid</strong> y brillar con <strong class="text-white">Les Bleus</strong>.
-                    </p>
-
-                    <!-- Ficha Rápida de Atributos -->
-                    <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0 pt-2">
-                        <div class="bg-madrid-card/80 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
-                            <span class="text-xs text-slate-400 block uppercase tracking-wider">Dorsal Actual</span>
-                            <span class="font-display font-extrabold text-xl sm:text-2xl text-madrid-gold">#6</span>
-                            <span class="text-[11px] text-slate-400 block">Antes #12 y #25</span>
-                        </div>
-                        <div class="bg-madrid-card/80 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
-                            <span class="text-xs text-slate-400 block uppercase tracking-wider">Posición</span>
-                            <span class="font-display font-bold text-sm sm:text-base text-white mt-1 block">Pivote / Interior</span>
-                            <span class="text-[11px] text-madrid-gold block">& Lateral Izq.</span>
-                        </div>
-                        <div class="bg-madrid-card/80 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
-                            <span class="text-xs text-slate-400 block uppercase tracking-wider">Nacimiento</span>
-                            <span class="font-display font-bold text-sm sm:text-base text-white mt-1 block">10 Nov 2002</span>
-                            <span class="text-[11px] text-slate-400 block">Cabinda / Francia</span>
-                        </div>
-                    </div>
-
-                    <!-- Botones de Acción -->
-                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-3">
-                        <a href="#trayectoria" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-gradient-to-r from-madrid-gold to-amber-500 text-madrid-dark font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-madrid-gold/20 hover:shadow-madrid-gold/40 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
-                            Explorar Trayectoria <i class="fas fa-arrow-down"></i>
-                        </a>
-                        <a href="realmadrid.html" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-madrid-blue/40 hover:bg-madrid-blue/70 border border-madrid-gold/50 text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
-                            <i class="fas fa-crown text-madrid-gold"></i> Descubrir el Real Madrid →
-                        </a>
-                        <a href="#estadisticas" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2">
-                            <i class="fas fa-chart-radar text-madrid-gold"></i> Ver Atributos
-                        </a>
-                    </div>
+    <!-- CONTENIDO EN DOS COLUMNAS -->
+    <div class="layout-columns">
+        
+        <!-- COLUMNA IZQUIERDA (SIDEBAR RETRO) -->
+        <aside>
+            <!-- WIDGET 1: REPRODUCTOR WINAMP CHIPTUNE -->
+            <div class="y2k-window">
+                <div class="y2k-titlebar">
+                    <span>🎵 WINAMP_UTIEL.EXE [MIDI/SYNTH]</span>
+                    <div class="window-controls"><span>_</span><span>□</span><span>×</span></div>
                 </div>
-
-                <!-- Columna Derecha: Tarjeta Visual Estilo "Player Card / Camiseta" -->
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full max-w-sm sm:max-w-md">
-                        <!-- Halo luminoso -->
-                        <div class="absolute -inset-2 bg-gradient-to-tr from-madrid-gold/30 via-france-blue/30 to-white/20 rounded-3xl blur-2xl opacity-70"></div>
-                        
-                        <!-- Tarjeta Principal del Jugador -->
-                        <div class="relative rounded-3xl bg-gradient-to-b from-slate-100 via-white to-slate-200 text-madrid-dark p-6 sm:p-8 shadow-2xl border-2 border-madrid-gold/60 overflow-hidden">
-                            <!-- Detalle dorado superior -->
-                            <div class="flex justify-between items-start border-b border-slate-300 pb-4">
-                                <div>
-                                    <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-madrid-blue">Real Madrid C.F.</span>
-                                    <h2 class="font-display font-black text-2xl sm:text-3xl tracking-tight text-madrid-dark mt-0.5">CAMAVINGA</h2>
-                                </div>
-                                <div class="text-right">
-                                    <span class="font-display font-black text-4xl sm:text-5xl text-madrid-gold drop-shadow-sm leading-none">6</span>
-                                    <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-500">Med. / Lat.</span>
-                                </div>
-                            </div>
-
-                            <!-- Ilustración Estilizada / Silueta + Escudo Tipográfico -->
-                            <div class="my-6 relative h-56 sm:h-64 rounded-2xl bg-gradient-to-br from-madrid-navy via-madrid-blue to-slate-900 flex flex-col items-center justify-center overflow-hidden p-4 text-white">
-                                <!-- Líneas tácticas de campo SVG -->
-                                <svg class="absolute inset-0 w-full h-full opacity-15" viewBox="0 0 400 260" fill="none">
-                                    <circle cx="200" cy="130" r="65" stroke="white" stroke-width="2"/>
-                                    <line x1="200" y1="0" x2="200" y2="260" stroke="white" stroke-width="2"/>
-                                    <rect x="10" y="10" width="380" height="240" rx="12" stroke="white" stroke-width="2"/>
-                                </svg>
-
-                                <!-- Camiseta SVG estilizada con dorsal 6 -->
-                                <svg class="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-2xl transform hover:scale-105 transition-transform duration-500" viewBox="0 0 200 200">
-                                    <defs>
-                                        <linearGradient id="jerseyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stop-color="#FFFFFF"/>
-                                            <stop offset="100%" stop-color="#E2E8F0"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <!-- Cuerpo camiseta -->
-                                    <path d="M55 35 L80 25 Q100 38 120 25 L145 35 L180 65 L160 92 L142 78 L142 175 Q100 182 58 175 L58 78 L40 92 L20 65 Z" fill="url(#jerseyGrad)" stroke="#FEBE10" stroke-width="3"/>
-                                    <!-- Ribetes dorados y azul marino -->
-                                    <path d="M80 25 Q100 42 120 25" fill="none" stroke="#0A1128" stroke-width="4"/>
-                                    <line x1="58" y1="85" x2="58" y2="170" stroke="#FEBE10" stroke-width="2.5"/>
-                                    <line x1="142" y1="85" x2="142" y2="170" stroke="#FEBE10" stroke-width="2.5"/>
-                                    <!-- Nombre y Dorsal -->
-                                    <text x="100" y="68" text-anchor="middle" fill="#0A1128" font-family="Montserrat, sans-serif" font-weight="800" font-size="11" letter-spacing="1.5">CAMAVINGA</text>
-                                    <text x="100" y="138" text-anchor="middle" fill="#0A1128" font-family="Montserrat, sans-serif" font-weight="900" font-size="68">6</text>
-                                    <text x="100" y="138" text-anchor="middle" fill="none" stroke="#FEBE10" stroke-width="1.5" font-family="Montserrat, sans-serif" font-weight="900" font-size="68">6</text>
-                                </svg>
-
-                                <div class="mt-2 flex items-center gap-2 text-xs font-semibold text-madrid-gold bg-black/30 px-3 py-1 rounded-full backdrop-blur-sm">
-                                    <i class="fas fa-bolt"></i> "Cama-Oh!" — Todoterreno Total
-                                </div>
-                            </div>
-
-                            <!-- Pie de tarjeta con datos físicos -->
-                            <div class="grid grid-cols-3 text-center pt-2 border-t border-slate-300 text-xs">
-                                <div>
-                                    <span class="text-slate-500 block font-medium">Altura</span>
-                                    <strong class="font-display font-extrabold text-sm text-madrid-dark">1,82 m</strong>
-                                </div>
-                                <div class="border-x border-slate-300">
-                                    <span class="text-slate-500 block font-medium">Pie Hábil</span>
-                                    <strong class="font-display font-extrabold text-sm text-madrid-dark">Izquierdo</strong>
-                                </div>
-                                <div>
-                                    <span class="text-slate-500 block font-medium">Internacional</span>
-                                    <strong class="font-display font-extrabold text-sm text-france-blue">Francia 🇫🇷</strong>
-                                </div>
+                <div class="y2k-content">
+                    <div class="winamp-body">
+                        <div class="winamp-screen">
+                            <div class="winamp-timer" id="wa-timer">00:00</div>
+                            <div class="winamp-info">
+                                <div class="winamp-track-title" id="wa-title">1. CYBER_ALAMEDA_99.MOD</div>
+                                <div class="winamp-specs">128 kbps · 44kHz · STEREO</div>
                             </div>
                         </div>
+                        <div class="visualizer-bars" id="wa-visualizer">
+                            <!-- Barras generadas por JS -->
+                        </div>
+                        <div class="winamp-controls" style="margin-top: 8px;">
+                            <button class="winamp-btn" id="wa-prev" title="Anterior">|&lt;</button>
+                            <button class="winamp-btn" id="wa-play" title="Play">▶ PLAY</button>
+                            <button class="winamp-btn" id="wa-pause" title="Pausa">||</button>
+                            <button class="winamp-btn" id="wa-stop" title="Stop">■</button>
+                            <button class="winamp-btn" id="wa-next" title="Siguiente">&gt;|</button>
+                        </div>
                     </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SECCIÓN BIOGRAFÍA ==================== -->
-    <section id="biografia" class="py-20 sm:py-28 bg-madrid-navy/60 border-y border-white/5 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="reveal max-w-3xl mb-14">
-                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Historia de Superación</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
-                    De Cabinda a la cima del <span class="gold-gradient-text">fútbol mundial</span>
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                <!-- Narrativa Biográfica -->
-                <div class="lg:col-span-7 space-y-6 text-slate-300 text-base sm:text-lg leading-relaxed reveal">
-                    <p>
-                        <strong class="text-white">Eduardo Celmi Camavinga</strong> nació el <strong class="text-madrid-gold">10 de noviembre de 2002</strong> en un campo de refugiados en <strong class="text-white">Cabinda (Angola)</strong>, hijo de padres congoleños que huían de la guerra civil. Con apenas dos años de edad, su familia emigró a Francia en busca de un futuro mejor, estableciéndose finalmente en la localidad bretona de <strong class="text-white">Fougères</strong>.
-                    </p>
-                    <p>
-                        En su infancia, Eduardo practicó judo antes de enamorarse definitivamente del balón en el club local <em>Drapeau-Fougères</em>. En 2013, un incendio devastó la vivienda familiar destruyendo todas sus pertenencias; aquel día, su padre Celestino le dijo una frase que marcaría su carrera: <em class="text-madrid-goldLight font-medium">"Tú eres quien va a levantar a esta familia"</em>.
-                    </p>
-                    <p>
-                        Ese mismo año ingresó en la prestigiosa cantera del <strong class="text-white">Stade Rennais</strong>. Su talento precoz quemó etapas a velocidad vertiginosa hasta debutar en la Ligue 1 con apenas 16 años, deslumbrando a toda Europa y sellando en agosto de 2021 su fichaje por el <strong class="text-white">Real Madrid</strong>, donde heredó primero el dorsal #25, luego el histórico #12 de Marcelo y finalmente el emblemático <strong class="text-madrid-gold">#6</strong>.
+                    <p style="font-size: 0.78rem; color: var(--text-dim); margin-top: 6px; text-align: center;">
+                        * Sintetizador WebAudio integrado. ¡Dale al PLAY mientras navegas!
                     </p>
                 </div>
+            </div>
 
-                <!-- Tarjetas de Hitos Personales -->
-                <div class="lg:col-span-5 space-y-4 reveal">
-                    <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-xl shrink-0">
-                                <i class="fas fa-globe-africa"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-display font-bold text-white text-lg">Raíces y Resiliencia</h3>
-                                <p class="text-sm text-slate-400 mt-1">Nacido en Cabinda (Angola) y criado en Bretaña, obtuvo la nacionalidad francesa en noviembre de 2019.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl shrink-0">
-                                <i class="fas fa-medal"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-display font-bold text-white text-lg">Pasado en el Judo</h3>
-                                <p class="text-sm text-slate-400 mt-1">Su equilibrio corporal, agilidad en las caídas y capacidad para ganar duelos cuerpo a cuerpo nacen de sus años en el tatami.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-colors">
-                        <div class="flex items-center gap-4">
-                <div class="flex flex-wrap justify-center items-center gap-6 text-sm text-slate-400">
-                    <a href="#inicio" class="hover:text-madrid-gold transition-colors">Inicio</a>
-                    <a href="#biografia" class="hover:text-madrid-gold transition-colors">Biografía</a>
-                    <a href="#trayectoria" class="hover:text-madrid-gold transition-colors">Trayectoria</a>
-                    <a href="#palmares" class="hover:text-madrid-gold transition-colors">Palmarés</a>
-                    <a href="#estadisticas" class="hover:text-madrid-gold transition-colors">Estadísticas</a>
-                    <a href="realmadrid.html" class="px-4 py-2 rounded-full bg-madrid-gold/15 border border-madrid-gold/40 text-madrid-gold hover:bg-madrid-gold hover:text-madrid-dark font-display font-bold text-xs uppercase tracking-wider transition-all">
-                        Real Madrid CF →
-                    </a>
+            <!-- WIDGET 2: TORNEOS Y CYBER EN UTIEL -->
+            <div class="y2k-window" id="taller">
+                <div class="y2k-titlebar orange">
+                    <span>🏆 AGENDA SEMANAL UTIEL</span>
+                    <div class="window-controls"><span>×</span></div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SECCIÓN TRAYECTORIA ==================== -->
-    <section id="trayectoria" class="py-20 sm:py-28 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Evolución Profesional</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
-                    Trayectoria <span class="gold-gradient-text">Meteórica</span>
-                </h2>
-                <p class="text-slate-400 mt-3 text-base sm:text-lg">
-                    Tres etapas que explican cómo un adolescente rompió todos los récords de precocidad hasta asentarse en la élite mundial.
-                </p>
-            </div>
-
-            <!-- Grid / Línea de Tiempo de Etapas -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                
-                <!-- Etapa 1: Stade Rennais -->
-                <article class="reveal group rounded-3xl bg-madrid-card border border-white/10 hover:border-red-500/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
-                    <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <span class="px-3.5 py-1 rounded-full bg-red-500/15 text-red-400 font-display font-bold text-xs tracking-wider">2019 — 2021</span>
-                            <div class="w-11 h-11 rounded-2xl bg-red-600/20 text-red-400 flex items-center justify-center font-display font-black text-lg">
-                                SRFC
-                            </div>
-                        </div>
-                        <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-red-400 transition-colors">Stade Rennais F.C.</h3>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-1">La Irrupción del Prodigio</p>
-                        
-                        <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
-                            Firmó su primer contrato profesional con 16 años y un mes, convirtiéndose en el profesional más joven en la historia del club. En agosto de 2019 dio una exhibición histórica ante el PSG con asistencia incluida, siendo elegido Jugador del Mes de la Ligue 1.
-                        </p>
+                <div class="y2k-content" style="font-size: 0.88rem;">
+                    <div style="margin-bottom: 10px; border-bottom: 1px dashed #5d94cc; padding-bottom: 8px;">
+                        <strong style="color: var(--orange-neon);">▶ VIERNES 18:00h - TORNEO LOCAL</strong><br>
+                        Esta semana: <strong>PRO EVOLUTION SOCCER 6 (PS2)</strong> y <strong>TEKKEN 3 (PS1)</strong>.<br>
+                        <span style="color: var(--acid-green);">Premio: Vale de 15€ en tienda + Póster oficial.</span>
                     </div>
-
-                    <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-                        <span><strong class="text-white font-bold">88</strong> Partidos oficiales</span>
-                        <span class="text-red-400 font-semibold">Debut Champions 2020</span>
-                    </div>
-                </article>
-
-                <!-- Etapa 2: Real Madrid -->
-                <article class="reveal group rounded-3xl bg-gradient-to-b from-madrid-card to-[#162347] border-2 border-madrid-gold/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-2xl shadow-madrid-gold/10 relative">
-                    <div class="absolute -top-3.5 right-6 bg-madrid-gold text-madrid-dark font-display font-extrabold text-[11px] uppercase tracking-wider px-3 py-1 rounded-full shadow">
-                        Club Actual • #6
+                    <div style="margin-bottom: 10px; border-bottom: 1px dashed #5d94cc; padding-bottom: 8px;">
+                        <strong style="color: var(--cyan-neon);">▶ ZONA CYBER LAN (6 PCs)</strong><br>
+                        Counter-Strike 1.6, Age of Empires II, Diablo II y Quake III Arena.<br>
+                        <strong>Bono 1 hora: 1,50€ | Bono 3 horas: 4,00€</strong>
                     </div>
                     <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <span class="px-3.5 py-1 rounded-full bg-madrid-gold/20 text-madrid-gold font-display font-bold text-xs tracking-wider">2021 — PRESENTE</span>
-                            <div class="w-11 h-11 rounded-2xl bg-madrid-gold/20 text-madrid-gold flex items-center justify-center text-lg">
-                                <i class="fas fa-crown"></i>
-                            </div>
-                        </div>
-                        <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-madrid-gold transition-colors">Real Madrid C.F.</h3>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-madrid-gold/80 mt-1">Conquista Europea y Consolidación</p>
-                        
-                        <p class="text-slate-200 text-sm sm:text-base mt-4 leading-relaxed">
-                            Llegó el último día del mercado de 2021 y marcó a los 6 minutos de su debut en el Bernabéu. Pieza clave como revulsivo en las remontadas de la 14ª Champions League y titular indiscutible en la conquista de la 15ª Copa de Europa.
-                        </p>
+                        <strong style="color: #fff;">▶ SERVICIO TÉCNICO PROPIO</strong><br>
+                        • Limpieza y calibración de lente PS1/PS2<br>
+                        • Cambio de pila interna cartuchos GB/GBA<br>
+                        • Pulido de CDs/DVDs rayados (2€/disco)
                     </div>
-
-                    <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-slate-300">
-                        <span><strong class="text-madrid-gold font-bold">2x</strong> Champions League</span>
-                        <span class="text-madrid-gold font-semibold">Santiago Bernabéu</span>
-                    </div>
-                </article>
-
-                <!-- Etapa 3: Selección de Francia -->
-                <article class="reveal group rounded-3xl bg-madrid-card border border-white/10 hover:border-blue-500/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
-                    <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <span class="px-3.5 py-1 rounded-full bg-blue-500/20 text-blue-300 font-display font-bold text-xs tracking-wider">2020 — PRESENTE</span>
-                            <div class="w-11 h-11 rounded-2xl bg-france-blue/40 text-blue-300 flex items-center justify-center font-display font-black text-sm border border-blue-400/30">
-                                FFF
-                            </div>
-                        </div>
-                        <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-blue-400 transition-colors">Selección de Francia</h3>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-1">Récord Centenario con Les Bleus</p>
-                        
-                        <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
-                            Debutó con la absoluta en septiembre de 2020 con 17 años y 9 meses, siendo el internacional francés más joven desde 1914. Anotó un golazo de chilena en su primera titularidad y fue subcampeón del Mundial de Catar 2022 y semifinalista en la Euro 2024.
-                        </p>
-                    </div>
-
-                    <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-                        <span><strong class="text-white font-bold">Subcampeón</strong> Mundial 2022</span>
-                        <span class="text-blue-400 font-semibold">Les Bleus 🇫🇷</span>
-                    </div>
-                </article>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SECCIÓN PALMARÉS ==================== -->
-    <section id="palmares" class="py-20 sm:py-28 bg-madrid-navy/60 border-y border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
-                <div>
-                    <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Vitrina de Trofeos</span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
-                        Palmarés <span class="gold-gradient-text">Dorado</span>
-                    </h2>
-                </div>
-                <p class="text-slate-400 max-w-md text-sm sm:text-base">
-                    Con poco más de veinte años, ya ha conquistado todos los títulos posibles a nivel de clubes con el Real Madrid.
-                </p>
-            </div>
-
-            <!-- Cuadrícula de Trofeos -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                
-                <!-- Trofeo 1 -->
-                <div class="reveal rounded-2xl bg-gradient-to-br from-madrid-card to-madrid-dark border border-madrid-gold/40 p-6 relative overflow-hidden group hover:border-madrid-gold transition-all">
-                    <div class="flex items-start justify-between">
-                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fas fa-trophy"></i>
-                        </div>
-                        <span class="font-display font-black text-3xl text-madrid-gold">2x</span>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white mt-5">UEFA Champions League</h3>
-                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
-                    <div class="mt-4 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-madrid-goldLight text-xs font-semibold">2021-22</span>
-                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-madrid-goldLight text-xs font-semibold">2023-24</span>
-                    </div>
-                </div>
-
-                <!-- Trofeo 2 -->
-                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
-                    <div class="flex items-start justify-between">
-                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <span class="font-display font-black text-3xl text-white">2x</span>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white mt-5">LaLiga EA Sports</h3>
-                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
-                    <div class="mt-4 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2021-22</span>
-                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2023-24</span>
-                    </div>
-                </div>
-
-                <!-- Trofeo 3 -->
-                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
-                    <div class="flex items-start justify-between">
-                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <span class="font-display font-black text-3xl text-white">2x</span>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white mt-5">Mundial de Clubes / Intercontinental</h3>
-                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
-                    <div class="mt-4 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2022</span>
-                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2024</span>
-                    </div>
-                </div>
-
-                <!-- Trofeo 4 -->
-                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
-                    <div class="flex items-start justify-between">
-                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <span class="font-display font-black text-3xl text-white">2x</span>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white mt-5">Supercopa de Europa</h3>
-                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
-                    <div class="mt-4 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2022</span>
-                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2024</span>
-                    </div>
-                </div>
-
-                <!-- Trofeo 5 -->
-                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
-                    <div class="flex items-start justify-between">
-                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fas fa-award"></i>
-                        </div>
-                        <span class="font-display font-black text-3xl text-white">1x</span>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white mt-5">Copa del Rey</h3>
-                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
-                    <div class="mt-4 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2022-23</span>
-                    </div>
-                </div>
-
-                <!-- Trofeo 6 -->
-                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
-                    <div class="flex items-start justify-between">
-                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fas fa-medal"></i>
-                        </div>
-                        <span class="font-display font-black text-3xl text-white">2x</span>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white mt-5">Supercopa de España</h3>
-                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
-                    <div class="mt-4 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2022</span>
-                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2024</span>
-                    </div>
-                </div>
-
-                <!-- Trofeo 7 -->
-                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-blue-400/50 transition-all group">
-                    <div class="flex items-start justify-between">
-                        <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fas fa-flag"></i>
-                        </div>
-                        <span class="font-display font-black text-3xl text-blue-400">1x</span>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white mt-5">UEFA Nations League</h3>
-                    <p class="text-xs text-slate-400 mt-1">Selección de Francia 🇫🇷</p>
-                    <div class="mt-4 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-blue-500/15 text-blue-300 text-xs font-semibold">2020-21</span>
-                    </div>
-                </div>
-
-                <!-- Trofeo 8 -->
-                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-red-400/50 transition-all group">
-                    <div class="flex items-start justify-between">
-                        <div class="w-12 h-12 rounded-2xl bg-red-500/15 text-red-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                            <i class="fas fa-gem"></i>
-                        </div>
-                        <span class="font-display font-black text-3xl text-red-400">1x</span>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-white mt-5">Copa de Francia</h3>
-                    <p class="text-xs text-slate-400 mt-1">Stade Rennais F.C.</p>
-                    <div class="mt-4 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-300 text-xs font-semibold">2018-19</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SECCIÓN ESTADÍSTICAS & RADAR INTERACTIVO ==================== -->
-    <section id="estadisticas" class="py-20 sm:py-28 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Rendimiento & Perfil Técnico</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
-                    Estadísticas y <span class="gold-gradient-text">Radar de Habilidades</span>
-                </h2>
-            </div>
-
-            <!-- 4 KPIs Destacados -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-14 reveal">
-                <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 text-center">
-                    <span class="text-madrid-gold text-2xl mb-2 block"><i class="fas fa-futbol"></i></span>
-                    <span class="font-display font-black text-3xl sm:text-4xl text-white block">+270</span>
-                    <span class="text-xs sm:text-sm text-slate-400 mt-1 block">Partidos Profesionales</span>
-                </div>
-                <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 text-center">
-                    <span class="text-madrid-gold text-2xl mb-2 block"><i class="fas fa-trophy"></i></span>
-                    <span class="font-display font-black text-3xl sm:text-4xl text-madrid-gold block">12+</span>
-                    <span class="text-xs sm:text-sm text-slate-400 mt-1 block">Títulos Oficiales</span>
-                </div>
-                <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 text-center">
-                    <span class="text-blue-400 text-2xl mb-2 block"><i class="fas fa-percentage"></i></span>
-                    <span class="font-display font-black text-3xl sm:text-4xl text-white block">91.4%</span>
-                    <span class="text-xs sm:text-sm text-slate-400 mt-1 block">Precisión en el Pase</span>
-                </div>
-                <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 text-center">
-                    <span class="text-emerald-400 text-2xl mb-2 block"><i class="fas fa-ruler-vertical"></i></span>
-                    <span class="font-display font-black text-3xl sm:text-4xl text-white block">1,82 m</span>
-                    <span class="text-xs sm:text-sm text-slate-400 mt-1 block">Potencia y Alcance</span>
                 </div>
             </div>
 
-            <!-- Contenedor Principal: Radar SVG Interactivo + Barras de Atributos -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-madrid-card/70 border border-white/10 rounded-3xl p-6 sm:p-10 reveal">
-                
-                <!-- Gráfico Radar SVG Interactivo -->
-                <div class="lg:col-span-6 flex flex-col items-center">
-                    <!-- Selector de Rol para ver el radar dinámicamente -->
-                    <div class="inline-flex p-1 rounded-xl bg-madrid-dark border border-white/10 mb-6">
-                        <button type="button" onclick="updateRadar('mediocentro')" id="btn-role-mediocentro" class="role-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider bg-madrid-gold text-madrid-dark transition-all">
-                            Mediocentro Total
-                        </button>
-                        <button type="button" onclick="updateRadar('lateral')" id="btn-role-lateral" class="role-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white transition-all">
-                            Lateral Izquierdo
-                        </button>
-                    </div>
-
-                    <div class="relative w-full max-w-[360px] aspect-square flex items-center justify-center">
-                        <svg id="radar-svg" viewBox="0 0 360 360" class="w-full h-full overflow-visible">
-                            <!-- Redes hexagonales de fondo -->
-                            <g stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="none">
-                                <polygon points="180,40 301,110 301,250 180,320 59,250 59,110" />
-                                <polygon points="180,75 271,127.5 271,232.5 180,285 89,232.5 89,127.5" />
-                                <polygon points="180,110 240.5,145 240.5,215 180,250 119.5,215 119.5,145" />
-                                <polygon points="180,145 210,162.5 210,197.5 180,215 150,197.5 150,162.5" />
-                                <!-- Ejes -->
-                                <line x1="180" y1="40" x2="180" y2="320" />
-                                <line x1="59" y1="110" x2="301" y2="250" />
-                                <line x1="301" y1="110" x2="59" y2="250" />
-                            </g>
-
-                            <!-- Polígono de datos dinámico -->
-                            <polygon id="radar-polygon" points="180,48 292,115 289,243 180,305 68,244 65,114" fill="rgba(254, 190, 16, 0.25)" stroke="#FEBE10" stroke-width="3" class="transition-all duration-500 ease-out" />
-
-                            <!-- Puntos en los vértices -->
-                            <g id="radar-dots" fill="#FEBE10" stroke="#050914" stroke-width="2"></g>
-
-                            <!-- Etiquetas de atributos -->
-                            <text x="180" y="24" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">VERSATILIDAD</text>
-                            <text x="312" y="106" text-anchor="start" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">RECUPERACIÓN</text>
-                            <text x="312" y="262" text-anchor="start" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">CONDUCCIÓN</text>
-                            <text x="180" y="344" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">PASE</text>
-                            <text x="48" y="262" text-anchor="end" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">RESISTENCIA</text>
-                            <text x="48" y="106" text-anchor="end" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">REGATE</text>
-                        </svg>
+            <!-- WIDGET 3: CONTADOR DE VISITAS Y HORARIO -->
+            <div class="y2k-window">
+                <div class="y2k-titlebar">
+                    <span>📊 INFO DEL NODO</span>
+                    <div class="window-controls"><span>×</span></div>
+                </div>
+                <div class="y2k-content" style="text-align: center;">
+                    <p style="font-size: 0.85rem; margin-bottom: 6px;">ERES EL VISITANTE Nº:</p>
+                    <div class="hit-counter" id="hit-counter">004829</div>
+                    <div style="margin-top: 12px; font-size: 0.82rem; text-align: left; background: rgba(3, 12, 30, 0.85); padding: 8px; border: 1px solid #6ba8e5;">
+                        <strong style="color: var(--cyan-neon);">HORARIO TIENDA (UTIEL):</strong><br>
+                        Lunes a Viernes:<br>
+                        10:00 - 13:30 y 17:00 - 20:30<br>
+                        Sábados: 10:30 - 14:00<br>
+                        Domingos: Cerrado (¡Viciando en casa!)
                     </div>
                 </div>
+            </div>
+        </aside>
 
-                <!-- Barras de Progreso Detalladas -->
-                <div class="lg:col-span-6 space-y-5" id="skill-bars-container">
-                    <div>
-                        <h3 id="role-title" class="font-display font-extrabold text-xl sm:text-2xl text-white">Perfil: Mediocentro Total (Pivote / Interior)</h3>
-                        <p id="role-desc" class="text-sm text-slate-400 mt-1">
-                            Dominio absoluto de las transiciones, robo limpio al suelo y capacidad para romper líneas rivales mediante conducción vertical.
-                        </p>
-                    </div>
-
-                    <div class="space-y-4 pt-2" id="bars-list">
-                        <!-- Renderizado dinámico mediante JS -->
-                    </div>
+        <!-- COLUMNA DERECHA (CONTENIDO PRINCIPAL) -->
+        <main>
+            <!-- SECCIÓN 1: CATÁLOGO DE JUEGOS Y ALQUILER -->
+            <section class="y2k-window" id="catalogo">
+                <div class="y2k-titlebar">
+                    <span>💿 STOCK EN ESTANTERÍA // COMPRA Y ALQUILER FINDE</span>
+                    <div class="window-controls"><span>_</span><span>□</span><span>×</span></div>
                 </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SECCIÓN ESTILO DE JUEGO ==================== -->
-    <section id="estilo" class="py-20 sm:py-28 bg-madrid-navy/60 border-y border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-14 reveal">
-                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Análisis Táctico</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
-                    ¿Por qué Camavinga es <span class="gold-gradient-text">único en el mundo</span>?
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="reveal p-7 rounded-3xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-xl mb-5">
-                        <i class="fas fa-magnet"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-2">El Arte del Tackle Limpio</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        Posee una coordinación milimétrica para lanzarse al suelo en el momento exacto, rebañando el balón al rival sin cometer falta e iniciando el contragolpe en un mismo movimiento.
+                <div class="y2k-content">
+                    <p style="font-size: 0.9rem; margin-bottom: 10px;">
+                        Consulta el stock real de nuestra tienda en la Calle Real. <strong>Alquiler de viernes a lunes por solo 3€</strong> (imprescindible carnet de socio XIP_UTIEL o DNI).
                     </p>
-                </div>
 
-                <div class="reveal p-7 rounded-3xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl mb-5">
-                        <i class="fas fa-route"></i>
+                    <!-- Filtros y búsqueda -->
+                    <div class="catalog-filters">
+                        <button class="btn-y2k filter-btn active" data-console="ALL">TODOS</button>
+                        <button class="btn-y2k filter-btn" data-console="PS2">PS2</button>
+                        <button class="btn-y2k filter-btn" data-console="PS1">PS1</button>
+                        <button class="btn-y2k filter-btn" data-console="DC">DREAMCAST</button>
+                        <button class="btn-y2k filter-btn" data-console="GBA">GBA</button>
+                        <button class="btn-y2k filter-btn" data-console="PC">PC</button>
+                        <input type="text" id="search-game" class="y2k-input search-bar" placeholder="Buscar título (ej. Metal Gear, Sonic, Pokémon)...">
                     </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-2">Conducción Rompe-Líneas</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        Su zancada elástica y su control orientado con la pierna izquierda le permiten girar bajo presión en espacios reducidos y superar dos líneas de presión con una sola arrancada.
+
+                    <!-- Grid de videojuegos -->
+                    <div class="games-grid" id="games-container">
+                        <!-- Renderizado dinámico con JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: SIMULADOR DE TASACIÓN / TRUEQUE -->
+            <section class="y2k-window" id="tasador">
+                <div class="y2k-titlebar green">
+                    <span>♻️ CALCULADORA DE TASACIÓN Y TRUEQUE EN TIENDA</span>
+                    <div class="window-controls"><span>×</span></div>
+                </div>
+                <div class="y2k-content">
+                    <p style="font-size: 0.88rem; margin-bottom: 12px;">
+                        ¿Te has pasado ya ese juego y quieres cambiarlo por otro? Calcula al instante cuánto <strong>crédito en tienda</strong> te damos en XIP_UTIEL 2000 (en efectivo es un 25% menos).
                     </p>
-                </div>
-
-                <div class="reveal p-7 rounded-3xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-5">
-                        <i class="fas fa-layer-group"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-white mb-2">Navaja Suiza Táctica</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        Rinde al máximo nivel como pivote posicional, interior box-to-box o lateral izquierdo de recorrido largo, ofreciendo superioridad numérica por dentro cuando el equipo tiene el balón.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== SECCIÓN MOMENTOS ICÓNICOS & TRIVIA ==================== -->
-    <section id="trivia" class="py-20 sm:py-28 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
-                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Cultura Camavinga</span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
-                    Momentos Icónicos & <span class="gold-gradient-text">Quiz Fan</span>
-                </h2>
-                <p class="text-slate-400 mt-3 text-sm sm:text-base">
-                    Toca o pasa el cursor sobre las tarjetas para descubrir sus curiosidades y pon a prueba cuánto sabes de él.
-                </p>
-            </div>
-
-            <!-- 3 Tarjetas Flip Interactivas -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 reveal">
-                <!-- Flip Card 1 -->
-                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front bg-gradient-to-br from-madrid-card to-madrid-navy border border-madrid-gold/40 p-7 flex flex-col justify-between">
-                            <span class="text-xs font-bold uppercase tracking-widest text-madrid-gold">Dato Curioso #01</span>
-                            <div>
-                                <i class="fas fa-arrows-alt-h text-3xl text-madrid-gold mb-3"></i>
-                                <h3 class="font-display font-extrabold text-xl text-white">"Camavinga de..."</h3>
-                            </div>
-                            <span class="text-xs text-slate-400 flex items-center gap-1.5"><i class="fas fa-sync-alt"></i> Toca para girar</span>
-                        </div>
-                        <div class="flip-card-back bg-madrid-gold text-madrid-dark p-7 flex flex-col justify-center">
-                            <h4 class="font-display font-black text-lg mb-2">El Meme Viral del Madridismo</h4>
-                            <p class="text-sm font-medium leading-relaxed">
-                                Tras brillar como lateral izquierdo de emergencia tanto en el Real Madrid como en la final del Mundial 2022, nació el famoso meme de poner a Camavinga en cualquier profesión: portero, árbitro, piloto o presidente.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Flip Card 2 -->
-                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front bg-gradient-to-br from-madrid-card to-madrid-navy border border-blue-400/40 p-7 flex flex-col justify-between">
-                            <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Dato Curioso #02</span>
-                            <div>
-                                <i class="fas fa-history text-3xl text-blue-400 mb-3"></i>
-                                <h3 class="font-display font-extrabold text-xl text-white">Récord de 106 Años</h3>
-                            </div>
-                            <span class="text-xs text-slate-400 flex items-center gap-1.5"><i class="fas fa-sync-alt"></i> Toca para girar</span>
-                        </div>
-                        <div class="flip-card-back bg-france-blue text-white p-7 flex flex-col justify-center border border-blue-300/40">
-                            <h4 class="font-display font-black text-lg mb-2">Historia con Les Bleus</h4>
-                            <p class="text-sm leading-relaxed">
-                                Al debutar con Francia en septiembre de 2020 con 17 años y 303 días, rompió una marca vigente desde 1914 (Maurice Gastiger), convirtiéndose en el debutante más joven tras la Primera Guerra Mundial.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Flip Card 3 -->
-                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front bg-gradient-to-br from-madrid-card to-madrid-navy border border-emerald-400/40 p-7 flex flex-col justify-between">
-                            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Dato Curioso #03</span>
-                            <div>
-                                <i class="fas fa-glasses text-3xl text-emerald-400 mb-3"></i>
-                                <h3 class="font-display font-extrabold text-xl text-white">Icono de Estilo & Moda</h3>
-                            </div>
-                            <span class="text-xs text-slate-400 flex items-center gap-1.5"><i class="fas fa-sync-alt"></i> Toca para girar</span>
-                        </div>
-                        <div class="flip-card-back bg-slate-100 text-madrid-dark p-7 flex flex-col justify-center">
-                            <h4 class="font-display font-black text-lg mb-2">De la Cancha a la Pasarela</h4>
-                            <p class="text-sm font-medium leading-relaxed">
-                                Además de su icónica celebración llevándose las manos a sus gafas imaginarias o bailando con Vinícius y Rodrygo, Camavinga hizo historia al desfilar como modelo para Balenciaga en la Semana de la Moda de París.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quiz Interactivo -->
-            <div class="max-w-3xl mx-auto rounded-3xl bg-madrid-card border border-madrid-gold/30 p-6 sm:p-10 shadow-2xl reveal">
-                <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-madrid-gold text-madrid-dark flex items-center justify-center font-display font-black">
-                            <i class="fas fa-question"></i>
-                        </div>
+                    <div class="trade-box">
                         <div>
-                            <h3 class="font-display font-extrabold text-lg sm:text-xl text-white">Desafío Camavinga</h3>
-                            <span id="quiz-progress" class="text-xs text-madrid-gold font-semibold">Pregunta 1 de 4</span>
+                            <div class="form-group">
+                                <label for="trade-platform">1. Sistema / Plataforma:</label>
+                                <select id="trade-platform" class="y2k-select" style="width: 100%;">
+                                    <option value="PS2">PlayStation 2 (DVD)</option>
+                                    <option value="PS1">PlayStation 1 (CD)</option>
+                                    <option value="DC">Sega Dreamcast (GD-ROM)</option>
+                                    <option value="GC">Nintendo GameCube</option>
+                                    <option value="GBA">Game Boy Advance / Color</option>
+                                    <option value="PC">PC CD-ROM (Caja grande)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="trade-condition">2. Estado y Edición:</label>
+                                <select id="trade-condition" class="y2k-select" style="width: 100%;">
+                                    <option value="1.3">Completo (Caja original + Manual + Disco impecable)</option>
+                                    <option value="1.0">Caja original sin manual (Disco con marcas leves)</option>
+                                    <option value="0.7">Edición Platinum / Classics</option>
+                                    <option value="0.45">Solo disco / Cartucho suelto sin caja</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="trade-rarity">3. Demanda en el pueblo:</label>
+                                <select id="trade-rarity" class="y2k-select" style="width: 100%;">
+                                    <option value="1.0">Juego estándar / Muy visto</option>
+                                    <option value="1.6">Juegazo buscado (RPG, Survival Horror, Saga top)</option>
+                                    <option value="2.2">Joyita de colección / Muy difícil de ver</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="trade-result-panel">
+                            <span style="font-size: 0.85rem; color: var(--cyan-neon);">CRÉDITO ESTIMADO PARA TRUEQUE:</span>
+                            <div class="trade-amount" id="trade-value">12,50 €</div>
+                            <span id="trade-cash" style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 10px;">(O 9,00 € en metálico al momento)</span>
+                            <button class="btn-y2k btn-orange" id="btn-save-quote">Imprimir Ticket Tasación</button>
                         </div>
                     </div>
-                    <div class="text-right">
-                        <span class="text-xs text-slate-400 block">Puntuación</span>
-                        <span id="quiz-score" class="font-display font-black text-xl text-madrid-gold">0 / 4</span>
-                    </div>
                 </div>
+            </section>
 
-                <!-- Contenedor de la Pregunta -->
-                <div id="quiz-body">
-                    <h4 id="quiz-question" class="font-display font-bold text-lg sm:text-xl text-white mb-6">
-                        Cargando pregunta...
-                    </h4>
-                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <!-- Opciones generadas por JS -->
-                    </div>
-                    <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl text-sm font-medium"></div>
-                    <div class="mt-6 flex justify-end">
-                        <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-madrid-gold text-madrid-dark font-display font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition-colors">
-                            Siguiente Pregunta <i class="fas fa-arrow-right ml-1"></i>
-                        </button>
-                    </div>
+            <!-- SECCIÓN 3: LIBRO DE VISITAS (GUESTBOOK) -->
+            <section class="y2k-window" id="guestbook">
+                <div class="y2k-titlebar">
+                    <span>✍️ LIBRO DE VISITAS // PEÑA GAMER DE UTIEL Y COMARCA</span>
+                    <div class="window-controls"><span>×</span></div>
                 </div>
-
-                <!-- Pantalla Final del Quiz -->
-                <div id="quiz-result" class="hidden text-center py-6 space-y-4">
-                    <div class="w-16 h-16 rounded-2xl bg-madrid-gold/20 text-madrid-gold flex items-center justify-center text-3xl mx-auto">
-                        <i class="fas fa-trophy"></i>
+                <div class="y2k-content">
+                    <div class="guestbook-entries" id="gb-list">
+                        <!-- Mensajes iniciales y nuevos vía JS -->
                     </div>
-                    <h4 id="result-title" class="font-display font-black text-2xl text-white">¡Quiz Completado!</h4>
-                    <p id="result-message" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto"></p>
-                    <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-madrid-gold text-madrid-dark font-display font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition-colors">
-                        <i class="fas fa-redo mr-1.5"></i> Volver a Jugar
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-madrid-dark border-t border-white/10 pt-14 pb-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-white/10">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-madrid-gold to-amber-600 flex items-center justify-center text-madrid-dark font-display font-black text-xl">
-                        EC6
-                    </div>
-                    <div>
-                        <span class="font-display font-extrabold text-white tracking-wider text-lg block">EDUARDO CAMAVINGA</span>
-                        <span class="text-xs text-slate-400">Página Tributo de Aficionados • Real Madrid & Francia</span>
-                    </div>
+                    <form id="gb-form" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <input type="text" id="gb-nick" class="y2k-input" placeholder="Tu Nick (ej. Javi_Utiel)" maxlength="22" required style="width: 180px;">
+                        <select id="gb-system" class="y2k-select">
+                            <option value="PS2">Team PS2</option>
+                            <option value="PS1">Team PS1</option>
+                            <option value="DC">Team Dreamcast</option>
+                            <option value="GBA">Team GBA</option>
+                            <option value="PC">Team Cyber PC</option>
+                        </select>
+                        <input type="text" id="gb-message" class="y2k-input" placeholder="Escribe tu saludo, reto para el viernes o qué juego buscas..." maxlength="160" required style="flex: 1; min-width: 220px;">
+                        <button type="submit" class="btn-y2k">Firmar Libro &gt;&gt;</button>
+                    </form>
                 </div>
+            </section>
+        </main>
+    </div>
 
-                <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400">
-                    <a href="#inicio" class="hover:text-madrid-gold transition-colors">Inicio</a>
-                    <a href="#biografia" class="hover:text-madrid-gold transition-colors">Biografía</a>
-                    <a href="#trayectoria" class="hover:text-madrid-gold transition-colors">Trayectoria</a>
-                    <a href="#palmares" class="hover:text-madrid-gold transition-colors">Palmarés</a>
-                    <a href="#estadisticas" class="hover:text-madrid-gold transition-colors">Estadísticas</a>
-                </div>
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>© 2026 Tributo Fan a Eduardo Camavinga (#6). Diseñado con pasión por el fútbol.</p>
-                <p class="text-slate-400">Sitio informativo no oficial creado con fines de homenaje deportivo.</p>
-            </div>
+    <!-- FOOTER CLÁSICO WEB 1.0 -->
+    <footer class="y2k-window" style="text-align: center; padding: 14px;">
+        <p style="font-size: 0.85rem; color: var(--cyan-neon);">
+            © 2000-2004 XIP_UTIEL 2000 RETR0-SYSTEMS · C/ Real, 24, Utiel (Valencia) · Optimizado para 800x600 y 1024x768
+        </p>
+        <p style="font-size: 0.78rem; color: var(--text-dim); margin-top: 4px;">
+            Todas las marcas (PlayStation, Dreamcast, Game Boy) pertenecen a sus respectivos dueños. ¡Apoya el comercio local de tu pueblo!
+        </p>
+        <div class="web-badges">
+            <div class="badge-88x31" style="background: #003366; color: #80f5ff;">MADE WITH<br>NOTEPAD++</div>
+            <div class="badge-88x31" style="background: #142850; color: #e6f2ff;">NETSCAPE<br>NOW! 6.0</div>
+            <div class="badge-88x31" style="background: #4d1a00; color: #ffaa00;">UTIEL<br>GAMER ZONE</div>
+            <div class="badge-88x31" style="background: #002b4d; color: #fff;">WINAMP<br>READY</div>
         </div>
     </footer>
+</div>
 
-    <!-- ==================== SCRIPTS INTERACTIVOS ==================== -->
-    <script>
-        // 1. Menú Móvil Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+<!-- NOTIFICACIÓN SISTEMA (EN LUGAR DE ALERT) -->
+<div id="sys-toast"></div>
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+<script>
+    /* ==========================================================================
+       0. MOTOR DE FONDO 3D CRISTAL LÍQUIDO CROMADO Y2K (#y2k-chrome-bg)
+       ========================================================================== */
+    (function initLiquidChromeBackground() {
+        const canvas = document.getElementById('y2k-chrome-bg');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const mouse = { x: width * 0.5, y: height * 0.5, tx: width * 0.5, ty: height * 0.5 };
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
         });
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
+        window.addEventListener('mousemove', (e) => {
+            mouse.tx = e.clientX;
+            mouse.ty = e.clientY;
         });
 
-        // 2. Animación Reveal al hacer Scroll
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.12 });
-
-        revealElements.forEach(el => revealObserver.observe(el));
-
-        // 3. Gráfico Radar Interactivo y Barras de Atributos
-        const radarProfiles = {
-            mediocentro: {
-                title: 'Perfil: Mediocentro Total (Pivote / Interior)',
-                desc: 'Dominio absoluto de las transiciones, robo limpio al suelo y capacidad para romper líneas rivales mediante conducción vertical.',
-                stats: [
-                    { label: 'Versatilidad Táctica', value: 96 },
-                    { label: 'Recuperación y Tackle', value: 93 },
-                    { label: 'Conducción Progresiva', value: 92 },
-                    { label: 'Precisión en el Pase', value: 91 },
-                    { label: 'Resistencia Física', value: 95 },
-                    { label: 'Regate bajo Presión', value: 90 }
-                ]
-            },
-            lateral: {
-                title: 'Perfil: Lateral Izquierdo Invertido',
-                desc: 'Solidez defensiva en el 1 contra 1, recorrido constante por banda y asociación interior como un centrocampista extra.',
-                stats: [
-                    { label: 'Versatilidad Táctica', value: 98 },
-                    { label: 'Recuperación y Tackle', value: 94 },
-                    { label: 'Conducción Progresiva', value: 90 },
-                    { label: 'Precisión en el Pase', value: 89 },
-                    { label: 'Resistencia Física', value: 96 },
-                    { label: 'Regate bajo Presión', value: 88 }
-                ]
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+                mouse.tx = e.touches[0].clientX;
+                mouse.ty = e.touches[0].clientY;
             }
-        };
+        }, { passive: true });
 
-        // Coordenadas base de los 6 ejes desde el centro (180, 180) con radio máximo 140
-        const radarAngles = [
-            -Math.PI / 2,              // Arriba (Versatilidad)
-            -Math.PI / 6,              // Arriba-Derecha (Recuperación)
-            Math.PI / 6,               // Abajo-Derecha (Conducción)
-            Math.PI / 2,               // Abajo (Pase)
-            (5 * Math.PI) / 6,         // Abajo-Izquierda (Resistencia)
-            -(5 * Math.PI) / 6         // Arriba-Izquierda (Regate)
+        // Esferas de cristal líquido cromado
+        const chromeOrbs = [
+            { rx: 0.18, ry: 0.24, r: 92, speed: 0.0009, phase: 0.0, depth: 36 },
+            { rx: 0.82, ry: 0.22, r: 118, speed: 0.0007, phase: 1.8, depth: 48 },
+            { rx: 0.76, ry: 0.76, r: 105, speed: 0.0008, phase: 3.4, depth: 42 },
+            { rx: 0.22, ry: 0.78, r: 74, speed: 0.0011, phase: 4.9, depth: 28 },
+            { rx: 0.52, ry: 0.16, r: 46, speed: 0.0013, phase: 2.3, depth: 22 },
+            { rx: 0.45, ry: 0.84, r: 54, speed: 0.0010, phase: 5.5, depth: 26 }
         ];
 
-        function updateRadar(roleKey) {
-            const profile = radarProfiles[roleKey];
-            if (!profile) return;
+        // Anillos metálicos 3D inclinados
+        const chromeRings = [
+            { rx: 0.25, ry: 0.35, radX: 190, radY: 62, tilt: -0.42, speed: 0.0006, phase: 0.4, depth: 30 },
+            { rx: 0.75, ry: 0.55, radX: 230, radY: 74, tilt: 0.36, speed: -0.0005, phase: 2.1, depth: 38 },
+            { rx: 0.50, ry: 0.42, radX: 310, radY: 95, tilt: -0.18, speed: 0.0004, phase: 4.2, depth: 20 }
+        ];
 
-            // Actualizar estilos de botones
-            document.querySelectorAll('.role-btn').forEach(btn => {
-                btn.classList.remove('bg-madrid-gold', 'text-madrid-dark');
-                btn.classList.add('text-slate-300');
-            });
-            const activeBtn = document.getElementById(`btn-role-${roleKey}`);
-            activeBtn.classList.add('bg-madrid-gold', 'text-madrid-dark');
-            activeBtn.classList.remove('text-slate-300');
+        // Estrellas cromadas de 4 puntas Y2K
+        const y2kStars = [
+            { rx: 0.12, ry: 0.15, size: 28, speed: 0.0018, phase: 0.2, depth: 25 },
+            { rx: 0.88, ry: 0.14, size: 34, speed: 0.0015, phase: 1.4, depth: 32 },
+            { rx: 0.90, ry: 0.62, size: 24, speed: 0.0020, phase: 2.7, depth: 22 },
+            { rx: 0.09, ry: 0.68, size: 32, speed: 0.0016, phase: 3.9, depth: 30 },
+            { rx: 0.62, ry: 0.26, size: 18, speed: 0.0022, phase: 5.1, depth: 18 },
+            { rx: 0.36, ry: 0.64, size: 22, speed: 0.0019, phase: 0.9, depth: 20 }
+        ];
 
-            // Actualizar textos
-            document.getElementById('role-title').textContent = profile.title;
-            document.getElementById('role-desc').textContent = profile.desc;
+        function drawPerspectiveGrid(t, ox, oy) {
+            ctx.save();
+            const horizonY = height * 0.52 + oy * 0.25;
+            const vanishX = width * 0.5 + ox * 0.45;
 
-            // Calcular puntos del polígono SVG
-            const cx = 180, cy = 180, maxR = 140;
-            const points = [];
-            const dotsGroup = document.getElementById('radar-dots');
-            dotsGroup.innerHTML = '';
+            // Resplandor en el horizonte
+            const horGlow = ctx.createLinearGradient(0, horizonY - 90, 0, horizonY + 140);
+            horGlow.addColorStop(0, 'rgba(0, 102, 255, 0)');
+            horGlow.addColorStop(0.5, 'rgba(128, 245, 255, 0.24)');
+            horGlow.addColorStop(1, 'rgba(0, 102, 255, 0)');
+            ctx.fillStyle = horGlow;
+            ctx.fillRect(0, horizonY - 90, width, 230);
 
-            profile.stats.forEach((stat, i) => {
-                const ratio = stat.value / 100;
-                const x = cx + maxR * ratio * Math.cos(radarAngles[i]);
-                const y = cy + maxR * ratio * Math.sin(radarAngles[i]);
-                points.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+            ctx.strokeStyle = 'rgba(128, 245, 255, 0.16)';
+            ctx.lineWidth = 1;
 
-                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                circle.setAttribute('cx', x.toFixed(1));
-                circle.setAttribute('cy', y.toFixed(1));
-                circle.setAttribute('r', '5');
-                dotsGroup.appendChild(circle);
-            });
+            // Líneas radiales de perspectiva hacia abajo y arriba
+            const numRays = 18;
+            for (let i = -numRays; i <= numRays; i++) {
+                const spread = i * (width * 0.085);
+                ctx.beginPath();
+                ctx.moveTo(vanishX, horizonY);
+                ctx.lineTo(vanishX + spread * 2.4, height);
+                ctx.stroke();
 
-            document.getElementById('radar-polygon').setAttribute('points', points.join(' '));
+                ctx.beginPath();
+                ctx.moveTo(vanishX, horizonY);
+                ctx.lineTo(vanishX + spread * 2.4, 0);
+                ctx.stroke();
+            }
 
-            // Renderizar barras de progreso
-            const barsList = document.getElementById('bars-list');
-            barsList.innerHTML = profile.stats.map(stat => `
+            // Líneas horizontales con desplazamiento continuo
+            const scrollOffset = (t * 0.03) % 1;
+            for (let j = 1; j <= 10; j++) {
+                const p = Math.pow((j + scrollOffset) / 11, 2.1);
+                const yBottom = horizonY + p * (height - horizonY);
+                const yTop = horizonY - p * horizonY;
+
+                ctx.strokeStyle = `rgba(230, 242, 255, ${0.05 + p * 0.16})`;
+                ctx.beginPath();
+                ctx.moveTo(0, yBottom);
+                ctx.lineTo(width, yBottom);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(0, yTop);
+                ctx.lineTo(width, yTop);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function drawLiquidBlobRibbon(t, ox, oy) {
+            ctx.save();
+            // Forma orgánica 3D de cristal líquido cromado cruzando el fondo
+            const cx = width * 0.5 + ox * 0.5;
+            const cy = height * 0.48 + oy * 0.5;
+
+            ctx.beginPath();
+            const points = 72;
+            for (let i = 0; i <= points; i++) {
+                const angle = (i / points) * Math.PI * 2;
+                const wave1 = Math.sin(angle * 3 + t * 0.0012) * 58;
+                const wave2 = Math.cos(angle * 2 - t * 0.0009) * 44;
+                const radX = Math.min(width * 0.36, 380) + wave1;
+                const radY = Math.min(height * 0.26, 210) + wave2;
+                const x = cx + Math.cos(angle) * radX;
+                const y = cy + Math.sin(angle) * radY;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+
+            const liquidGrad = ctx.createLinearGradient(cx - 320, cy - 180, cx + 320, cy + 180);
+            liquidGrad.addColorStop(0, 'rgba(230, 242, 255, 0.22)');
+            liquidGrad.addColorStop(0.28, 'rgba(0, 102, 255, 0.28)');
+            liquidGrad.addColorStop(0.55, 'rgba(128, 245, 255, 0.34)');
+            liquidGrad.addColorStop(0.8, 'rgba(4, 24, 72, 0.32)');
+            liquidGrad.addColorStop(1, 'rgba(230, 242, 255, 0.25)');
+
+            ctx.fillStyle = liquidGrad;
+            ctx.fill();
+
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(230, 242, 255, 0.55)';
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawChromeRing(ring, t, ox, oy) {
+            const x = width * ring.rx + Math.cos(t * ring.speed + ring.phase) * 24 + ox * (ring.depth / 35);
+            const y = height * ring.ry + Math.sin(t * ring.speed + ring.phase) * 18 + oy * (ring.depth / 35);
+            const dynamicTilt = ring.tilt + Math.sin(t * 0.0007 + ring.phase) * 0.14;
+
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(dynamicTilt);
+
+            // Sombra exterior azul eléctrico
+            ctx.beginPath();
+            ctx.ellipse(0, 0, ring.radX, ring.radY, 0, 0, Math.PI * 2);
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = 'rgba(0, 102, 255, 0.35)';
+            ctx.stroke();
+
+            // Cuerpo cromado plateado con degradado iridiscente
+            const ringGrad = ctx.createLinearGradient(-ring.radX, -ring.radY, ring.radX, ring.radY);
+            ringGrad.addColorStop(0, '#e6f2ff');
+            ringGrad.addColorStop(0.25, '#0066ff');
+            ringGrad.addColorStop(0.5, '#80f5ff');
+            ringGrad.addColorStop(0.75, '#0a275c');
+            ringGrad.addColorStop(1, '#e6f2ff');
+
+            ctx.beginPath();
+            ctx.ellipse(0, 0, ring.radX, ring.radY, 0, 0, Math.PI * 2);
+            ctx.lineWidth = 7;
+            ctx.strokeStyle = ringGrad;
+            ctx.stroke();
+
+            // Filo especular blanco
+            ctx.beginPath();
+            ctx.ellipse(0, -1.5, ring.radX, ring.radY, 0, 0, Math.PI * 2);
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawChromeOrb(orb, t, ox, oy) {
+            const x = width * orb.rx + Math.sin(t * orb.speed + orb.phase) * 26 + ox * (orb.depth / 32);
+            const y = height * orb.ry + Math.cos(t * orb.speed * 1.1 + orb.phase) * 22 + oy * (orb.depth / 32);
+            const r = orb.r;
+
+            ctx.save();
+
+            // Halo exterior azul cian
+            const halo = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * 1.45);
+            halo.addColorStop(0, 'rgba(128, 245, 255, 0.25)');
+            halo.addColorStop(1, 'rgba(0, 102, 255, 0)');
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(x, y, r * 1.45, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Esfera cromada reflectante estilo 3D Studio Max Y2K
+            const sphereGrad = ctx.createRadialGradient(
+                x - r * 0.34, y - r * 0.36, r * 0.05,
+                x, y, r
+            );
+            sphereGrad.addColorStop(0, '#ffffff');
+            sphereGrad.addColorStop(0.18, '#e6f2ff');
+            sphereGrad.addColorStop(0.42, '#80f5ff');
+            sphereGrad.addColorStop(0.68, '#0066ff');
+            sphereGrad.addColorStop(0.86, '#04173d');
+            sphereGrad.addColorStop(1, '#b8e2ff');
+
+            ctx.fillStyle = sphereGrad;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Reflejo de horizonte interno cromado
+            ctx.save();
+            ctx.clip();
+            const horizonBand = ctx.createLinearGradient(0, y - r * 0.15, 0, y + r * 0.45);
+            horizonBand.addColorStop(0, 'rgba(230, 242, 255, 0.65)');
+            horizonBand.addColorStop(0.45, 'rgba(0, 51, 153, 0.55)');
+            horizonBand.addColorStop(1, 'rgba(128, 245, 255, 0.45)');
+            ctx.fillStyle = horizonBand;
+            ctx.beginPath();
+            ctx.ellipse(x, y + r * 0.16, r * 1.1, r * 0.32, -0.15, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Borde especular fino
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(230, 242, 255, 0.75)';
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawY2KStar(star, t, ox, oy) {
+            const x = width * star.rx + ox * (star.depth / 30);
+            const y = height * star.ry + Math.sin(t * star.speed + star.phase) * 12 + oy * (star.depth / 30);
+            const pulse = 0.82 + Math.sin(t * star.speed * 2 + star.phase) * 0.25;
+            const s = star.size * pulse;
+
+            ctx.save();
+            ctx.translate(x, y);
+
+            // Destello lens flare circular suave
+            const flare = ctx.createRadialGradient(0, 0, 1, 0, 0, s * 1.9);
+            flare.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+            flare.addColorStop(0.35, 'rgba(128, 245, 255, 0.45)');
+            flare.addColorStop(1, 'rgba(0, 102, 255, 0)');
+            ctx.fillStyle = flare;
+            ctx.beginPath();
+            ctx.arc(0, 0, s * 1.9, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Estrella afilada de 4 puntas cromada
+            ctx.beginPath();
+            ctx.moveTo(0, -s * 1.4);
+            ctx.quadraticCurveTo(0, 0, s * 1.4, 0);
+            ctx.quadraticCurveTo(0, 0, 0, s * 1.4);
+            ctx.quadraticCurveTo(0, 0, -s * 1.4, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -s * 1.4);
+            ctx.closePath();
+
+            ctx.fillStyle = '#e6f2ff';
+            ctx.fill();
+
+            // Línea horizontal anamórfica estilo lens flare 2000
+            const beam = ctx.createLinearGradient(-s * 2.6, 0, s * 2.6, 0);
+            beam.addColorStop(0, 'rgba(128, 245, 255, 0)');
+            beam.addColorStop(0.5, 'rgba(230, 242, 255, 0.85)');
+            beam.addColorStop(1, 'rgba(128, 245, 255, 0)');
+            ctx.fillStyle = beam;
+            ctx.fillRect(-s * 2.6, -1.2, s * 5.2, 2.4);
+
+            ctx.restore();
+        }
+
+        function renderChromeScene(t) {
+            // Suavizado del movimiento del ratón
+            mouse.x += (mouse.tx - mouse.x) * 0.05;
+            mouse.y += (mouse.ty - mouse.y) * 0.05;
+
+            const offsetX = ((mouse.x / width) - 0.5) * 65;
+            const offsetY = ((mouse.y / height) - 0.5) * 55;
+
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. Malla perspectiva cibernética
+            drawPerspectiveGrid(t, offsetX, offsetY);
+
+            // 2. Cinta orgánica 3D en cristal líquido cromado
+            drawLiquidBlobRibbon(t, offsetX, offsetY);
+
+            // 3. Anillos metálicos plateados
+            for (let i = 0; i < chromeRings.length; i++) {
+                drawChromeRing(chromeRings[i], t, offsetX, offsetY);
+            }
+
+            // 4. Esferas cromadas reflectantes
+            for (let i = 0; i < chromeOrbs.length; i++) {
+                drawChromeOrb(chromeOrbs[i], t, offsetX, offsetY);
+            }
+
+            // 5. Estrellas cromadas de 4 puntas y lens flares Y2K
+            for (let i = 0; i < y2kStars.length; i++) {
+                drawY2KStar(y2kStars[i], t, offsetX, offsetY);
+            }
+
+            requestAnimationFrame(renderChromeScene);
+        }
+
+        requestAnimationFrame(renderChromeScene);
+    })();
+
+    /* ==========================================================================
+       1. DATOS DEL CATÁLOGO LOCAL DE UTIEL
+       ========================================================================== */
+    const gamesInventory = [
+        {
+            title: "Metal Gear Solid 2: Sons of Liberty",
+            console: "PS2",
+            edition: "PAL España · Con disco bonus",
+            buyPrice: "18,00 €",
+            rentPrice: "3,00 €/finde",
+            status: "EN ESTANTERÍA",
+            statusClass: "stock-ok"
+        },
+        {
+            title: "Final Fantasy IX (4 CDs)",
+            console: "PS1",
+            edition: "PAL España · Caja negra + Manual",
+            buyPrice: "32,00 €",
+            rentPrice: "No alquiler",
+            status: "ÚLTIMA UNIDAD",
+            statusClass: "stock-last"
+        },
+        {
+            title: "Shenmue (4 GD-ROM)",
+            console: "DC",
+            edition: "PAL · Caja cartón + Passport",
+            buyPrice: "45,00 €",
+            rentPrice: "No alquiler",
+            status: "EN ESTANTERÍA",
+            statusClass: "stock-ok"
+        },
+        {
+            title: "Pro Evolution Soccer 6",
+            console: "PS2",
+            edition: "PAL España · El rey de los viernes",
+            buyPrice: "10,00 €",
+            rentPrice: "3,00 €/finde",
+            status: "EN ESTANTERÍA",
+            statusClass: "stock-ok"
+        },
+        {
+            title: "Pokémon Edición Rubí",
+            console: "GBA",
+            edition: "Cartucho PAL ESP · Pila cambiada aquí",
+            buyPrice: "28,00 €",
+            rentPrice: "3,00 €/finde",
+            status: "ÚLTIMA UNIDAD",
+            statusClass: "stock-last"
+        },
+        {
+            title: "Tekken 3",
+            console: "PS1",
+            edition: "Platinum · Manual perfecto",
+            buyPrice: "16,00 €",
+            rentPrice: "3,00 €/finde",
+            status: "ALQUILADO HASTA EL LUNES",
+            statusClass: "stock-rented"
+        },
+        {
+            title: "Jet Set Radio",
+            console: "DC",
+            edition: "PAL · Grafiti y patines",
+            buyPrice: "26,00 €",
+            rentPrice: "3,00 €/finde",
+            status: "EN ESTANTERÍA",
+            statusClass: "stock-ok"
+        },
+        {
+            title: "Half-Life: Generation Pack",
+            console: "PC",
+            edition: "Caja grande + Clave Counter-Strike",
+            buyPrice: "15,00 €",
+            rentPrice: "No alquiler",
+            status: "EN ESTANTERÍA",
+            statusClass: "stock-ok"
+        },
+        {
+            title: "Golden Sun",
+            console: "GBA",
+            edition: "Completo con mapa de Weyard",
+            buyPrice: "35,00 €",
+            rentPrice: "No alquiler",
+            status: "ÚLTIMA UNIDAD",
+            statusClass: "stock-last"
+        },
+        {
+            title: "Grand Theft Auto: Vice City",
+            console: "PS2",
+            edition: "PAL España · Incluye mapa desplegable",
+            buyPrice: "14,00 €",
+            rentPrice: "3,00 €/finde",
+            status: "ALQUILADO HASTA EL LUNES",
+            statusClass: "stock-rented"
+        }
+    ];
+
+    const gamesContainer = document.getElementById('games-container');
+    const searchInput = document.getElementById('search-game');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    let currentConsole = 'ALL';
+
+    function renderGames() {
+        const query = searchInput.value.toLowerCase().trim();
+        gamesContainer.innerHTML = '';
+
+        const filtered = gamesInventory.filter(game => {
+            const matchesConsole = currentConsole === 'ALL' || game.console === currentConsole;
+            const matchesSearch = game.title.toLowerCase().includes(query) || game.edition.toLowerCase().includes(query);
+            return matchesConsole && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+            gamesContainer.innerHTML = `<div style="grid-column: 1/-1; padding: 20px; text-align: center; color: var(--orange-neon); border: 1px dashed var(--orange-neon);">
+                [ERROR 404]: No tenemos ese título en estantería ahora mismo. ¡Pásate por la tienda y te lo apuntamos en la libreta de encargos!
+            </div>`;
+            return;
+        }
+
+        filtered.forEach(game => {
+            const card = document.createElement('div');
+            card.className = 'game-card';
+            card.innerHTML = `
                 <div>
-                    <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
-                        <span class="text-slate-200">${stat.label}</span>
-                        <span class="font-display font-extrabold text-madrid-gold">${stat.value} / 100</span>
-                    </div>
-                    <div class="w-full h-2.5 bg-madrid-dark rounded-full overflow-hidden border border-white/5">
-                        <div class="h-full bg-gradient-to-r from-madrid-gold to-amber-400 rounded-full transition-all duration-500" style="width: ${stat.value}%"></div>
-                    </div>
+                    <span class="console-tag tag-${game.console}">${game.console}</span>
+                    <div class="game-title">${game.title}</div>
+                    <div class="game-meta">${game.edition}</div>
                 </div>
-            `).join('');
+                <div>
+                    <div class="game-prices">
+                        <span class="price-buy">Compra: ${game.buyPrice}</span>
+                        <span class="price-rent">${game.rentPrice}</span>
+                    </div>
+                    <div class="stock-badge ${game.statusClass}">${game.status}</div>
+                </div>
+            `;
+            gamesContainer.appendChild(card);
+        });
+    }
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentConsole = btn.dataset.console;
+            renderGames();
+        });
+    });
+
+    searchInput.addEventListener('input', renderGames);
+    renderGames();
+
+    /* ==========================================================================
+       2. NOTIFICACIONES ESTILO SISTEMA Y2K (SIN ALERT)
+       ========================================================================== */
+    let toastTimeout;
+    function showSysToast(title, msg) {
+        const toast = document.getElementById('sys-toast');
+        toast.innerHTML = `<strong style="color: var(--cyan-neon); font-family: 'Orbitron', sans-serif; font-size: 0.85rem;">${title}</strong><br><span style="font-size: 0.85rem;">${msg}</span>`;
+        toast.style.display = 'block';
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.style.display = 'none';
+        }, 4200);
+    }
+
+    /* ==========================================================================
+       3. SIMULADOR DE TASACIÓN Y TRUEQUE
+       ========================================================================== */
+    const tradePlatform = document.getElementById('trade-platform');
+    const tradeCondition = document.getElementById('trade-condition');
+    const tradeRarity = document.getElementById('trade-rarity');
+    const tradeValueEl = document.getElementById('trade-value');
+    const tradeCashEl = document.getElementById('trade-cash');
+
+    const basePrices = {
+        PS2: 8.5,
+        PS1: 9.0,
+        DC: 12.0,
+        GC: 11.5,
+        GBA: 10.0,
+        PC: 6.0
+    };
+
+    function calculateTrade() {
+        const base = basePrices[tradePlatform.value] || 8;
+        const cond = parseFloat(tradeCondition.value);
+        const rar = parseFloat(tradeRarity.value);
+
+        const credit = (base * cond * rar).toFixed(2);
+        const cash = (credit * 0.72).toFixed(2);
+
+        tradeValueEl.textContent = credit.replace('.', ',') + ' €';
+        tradeCashEl.textContent = `(O ${cash.replace('.', ',')} € en metálico al momento)`;
+    }
+
+    tradePlatform.addEventListener('change', calculateTrade);
+    tradeCondition.addEventListener('change', calculateTrade);
+    tradeRarity.addEventListener('change', calculateTrade);
+    calculateTrade();
+
+    document.getElementById('btn-save-quote').addEventListener('click', () => {
+        const code = 'UTL-' + Math.floor(1000 + Math.random() * 9000);
+        showSysToast('TICKET GENERADO [' + code + ']', `Enseña este código en el mostrador de C/ Real para validar tu tasación de ${tradeValueEl.textContent}.`);
+    });
+
+    /* ==========================================================================
+       4. LIBRO DE VISITAS RETRO (GUESTBOOK)
+       ========================================================================== */
+    const initialEntries = [
+        {
+            nick: "Kike_Utiel",
+            system: "PS2",
+            date: "14/09/2003 - 19:42",
+            msg: "Este viernes voy a reventar a todos en el torneo de PES 6 con Roberto Carlos de delantero jajaja. ¡Guardadme sitio en el cyber!"
+        },
+        {
+            nick: "Sonia_Dreamcast",
+            system: "DC",
+            date: "12/09/2003 - 18:15",
+            msg: "Gracias por pulirme el CD del Soul Calibur, ahora carga a la primera!! La mejor tienda de toda la comarca Utiel-Requena :D"
+        },
+        {
+            nick: "Ximo_Requena",
+            system: "PC",
+            date: "09/09/2003 - 20:05",
+            msg: "Bajamos este sábado desde Requena a echar unas partidas al Counter 1.6 en LAN. ¿Tenéis todavía la Hobby Consolas de este mes?"
+        },
+        {
+            nick: "DarkCloud_88",
+            system: "PS1",
+            date: "05/09/2003 - 17:30",
+            msg: "Si alguien quiere cambiar un Final Fantasy VIII completo que avise por aquí o lo deje en depósito en la tienda. Saludos jugones!!"
         }
+    ];
 
-        // Inicializar radar por defecto
-        updateRadar('mediocentro');
+    const gbList = document.getElementById('gb-list');
+    const gbForm = document.getElementById('gb-form');
 
-        // 4. Lógica del Quiz Interactivo
-        const quizData = [
-            {
-                question: "¿En qué país nació Eduardo Camavinga en noviembre de 2002?",
-                options: ["Francia", "Angola", "República del Congo", "Senegal"],
-                correct: 1,
-                explanation: "¡Correcto! Nació en un campo de refugiados en Cabinda (Angola) antes de mudarse a Francia con dos años."
-            },
-            {
-                question: "¿Qué deporte practicó Camavinga en su infancia antes de dedicarse al fútbol?",
-                options: ["Baloncesto", "Atletismo", "Judo", "Tenis"],
-                correct: 2,
-                explanation: "¡Exacto! Practicó judo en Fougères, lo que explica su gran equilibrio y agilidad al caer."
-            },
-            {
-                question: "¿Qué dorsales ha llevado Eduardo Camavinga en el primer equipo del Real Madrid?",
-                options: ["#25, #12 y #6", "#16, #8 y #6", "#23, #14 y #6", "#18, #10 y #6"],
-                correct: 0,
-                explanation: "¡Muy bien! Debutó con el #25, heredó el #12 de Marcelo y posteriormente asumió el histórico #6."
-            },
-            {
-                question: "¿En qué club francés se formó y debutó profesionalmente a los 16 años?",
-                options: ["Olympique de Lyon", "AS Mónaco", "Stade Rennais", "LOSC Lille"],
-                correct: 2,
-                explanation: "¡Así es! Se formó en la cantera del Stade Rennais, rompiendo récords de precocidad en la Ligue 1."
+    function renderGuestbook() {
+        gbList.innerHTML = '';
+        initialEntries.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'gb-entry';
+            div.innerHTML = `
+                <div class="gb-header">
+                    <span><span class="gb-nick">${escapeHTML(item.nick)}</span> [${item.system}]</span>
+                    <span>${item.date}</span>
+                </div>
+                <div class="gb-msg">${escapeHTML(item.msg)}</div>
+            `;
+            gbList.appendChild(div);
+        });
+    }
+
+    function escapeHTML(str) {
+        return str.replace(/[&<>'"]/g, tag => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+        }[tag]));
+    }
+
+    gbForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nick = document.getElementById('gb-nick').value.trim();
+        const system = document.getElementById('gb-system').value;
+        const msg = document.getElementById('gb-message').value.trim();
+
+        if (!nick || !msg) return;
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('es-ES') + ' - ' + now.toTimeString().slice(0, 5);
+
+        initialEntries.unshift({
+            nick: nick,
+            system: system,
+            date: dateStr,
+            msg: msg
+        });
+
+        renderGuestbook();
+        gbForm.reset();
+        showSysToast('¡FIRMA PUBLICADA!', 'Tu mensaje ya aparece en el tablón de XIP_UTIEL 2000.');
+    });
+
+    renderGuestbook();
+
+    /* ==========================================================================
+       5. ESTADO EN VIVO DE LA TIENDA EN UTIEL Y CONTADOR DE VISITAS
+       ========================================================================== */
+    function updateStoreStatus() {
+        const now = new Date();
+        const day = now.getDay(); // 0 Dom, 6 Sab
+        const hour = now.getHours() + now.getMinutes() / 60;
+        const dot = document.getElementById('store-dot');
+        const text = document.getElementById('store-status-text');
+
+        let isOpen = false;
+        if (day >= 1 && day <= 5) {
+            if ((hour >= 10 && hour < 13.5) || (hour >= 17 && hour < 20.5)) {
+                isOpen = true;
             }
-        ];
-
-        let currentQuestionIdx = 0;
-        let score = 0;
-        let answered = false;
-
-        function loadQuestion() {
-            answered = false;
-            const q = quizData[currentQuestionIdx];
-            document.getElementById('quiz-progress').textContent = `Pregunta ${currentQuestionIdx + 1} de ${quizData.length}`;
-            document.getElementById('quiz-question').textContent = q.question;
-            document.getElementById('quiz-feedback').classList.add('hidden');
-            document.getElementById('quiz-next-btn').classList.add('hidden');
-
-            const optionsContainer = document.getElementById('quiz-options');
-            optionsContainer.innerHTML = q.options.map((opt, idx) => `
-                <button type="button" onclick="selectAnswer(${idx})" class="quiz-opt-btn text-left p-4 rounded-xl bg-madrid-dark border border-white/10 hover:border-madrid-gold/60 text-slate-200 font-medium text-sm sm:text-base transition-all flex items-center gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-white/5 text-madrid-gold font-display font-bold text-xs flex items-center justify-center shrink-0">
-                        ${String.fromCharCode(65 + idx)}
-                    </span>
-                    <span>${opt}</span>
-                </button>
-            `).join('');
-        }
-
-        function selectAnswer(selectedIdx) {
-            if (answered) return;
-            answered = true;
-
-            const q = quizData[currentQuestionIdx];
-            const buttons = document.querySelectorAll('.quiz-opt-btn');
-            const feedback = document.getElementById('quiz-feedback');
-
-            buttons.forEach((btn, idx) => {
-                btn.disabled = true;
-                if (idx === q.correct) {
-                    btn.classList.remove('border-white/10', 'bg-madrid-dark');
-                    btn.classList.add('bg-emerald-500/20', 'border-emerald-400', 'text-white');
-                } else if (idx === selectedIdx && selectedIdx !== q.correct) {
-                    btn.classList.remove('border-white/10', 'bg-madrid-dark');
-                    btn.classList.add('bg-red-500/20', 'border-red-400', 'text-red-200');
-                }
-            });
-
-            if (selectedIdx === q.correct) {
-                score++;
-                document.getElementById('quiz-score').textContent = `${score} / ${quizData.length}`;
-                feedback.className = 'mt-5 p-4 rounded-xl text-sm font-medium bg-emerald-500/15 border border-emerald-500/30 text-emerald-200';
-            } else {
-                feedback.className = 'mt-5 p-4 rounded-xl text-sm font-medium bg-red-500/15 border border-red-500/30 text-red-200';
-            }
-
-            feedback.textContent = q.explanation;
-            feedback.classList.remove('hidden');
-
-            const nextBtn = document.getElementById('quiz-next-btn');
-            nextBtn.innerHTML = currentQuestionIdx < quizData.length - 1 
-                ? 'Siguiente Pregunta <i class="fas fa-arrow-right ml-1"></i>' 
-                : 'Ver Resultado Final <i class="fas fa-flag-checkered ml-1"></i>';
-            nextBtn.classList.remove('hidden');
-        }
-
-        function nextQuestion() {
-            currentQuestionIdx++;
-            if (currentQuestionIdx < quizData.length) {
-                loadQuestion();
-            } else {
-                showFinalResult();
+        } else if (day === 6) {
+            if (hour >= 10.5 && hour < 14) {
+                isOpen = true;
             }
         }
 
-        function showFinalResult() {
-            document.getElementById('quiz-body').classList.add('hidden');
-            const resultDiv = document.getElementById('quiz-result');
-            resultDiv.classList.remove('hidden');
+        if (isOpen) {
+            dot.classList.remove('closed');
+            text.style.color = 'var(--acid-green)';
+            text.textContent = 'TIENDA ABIERTA AHORA EN UTIEL · ¡Pásate a viciar!';
+        } else {
+            dot.classList.add('closed');
+            text.style.color = 'var(--orange-neon)';
+            text.textContent = 'TIENDA CERRADA AHORA · Abrimos L-V (10:00-13:30 / 17:00-20:30)';
+        }
+    }
+    updateStoreStatus();
 
-            const title = document.getElementById('result-title');
-            const msg = document.getElementById('result-message');
+    // Contador de visitas incremental simulado
+    const counterEl = document.getElementById('hit-counter');
+    let hits = 4829 + Math.floor(Math.random() * 15);
+    counterEl.textContent = String(hits).padStart(6, '0');
 
-            if (score === quizData.length) {
-                title.textContent = `¡Pleno Absoluto! (${score}/${quizData.length})`;
-                msg.textContent = 'Eres un auténtico experto en Eduardo Camavinga. ¡Nivel titular en el Santiago Bernabéu!';
-            } else if (score >= 2) {
-                title.textContent = `¡Buen Partido! (${score}/${quizData.length})`;
-                msg.textContent = 'Conoces muy bien la historia y los récords del #6 del Real Madrid y de Francia.';
-            } else {
-                title.textContent = `¡Toca Entrenar! (${score}/${quizData.length})`;
-                msg.textContent = 'Repasa su biografía y trayectoria arriba e inténtalo de nuevo para lograr el 4/4.';
-            }
+    /* ==========================================================================
+       6. REPRODUCTOR WINAMP CHIPTUNE CON WEB AUDIO API (100% AUTOCONTENIDO)
+       ========================================================================== */
+    const tracks = [
+        {
+            title: "1. CYBER_ALAMEDA_99.MOD",
+            tempo: 150,
+            notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 587.33, 440.00, 349.23]
+        },
+        {
+            title: "2. TEKKEN_UTIEL_ARENA.XM",
+            tempo: 130,
+            notes: [196.00, 196.00, 233.08, 261.63, 196.00, 293.66, 261.63, 233.08, 174.61, 196.00, 233.08, 261.63]
+        },
+        {
+            title: "3. DREAMCAST_NIGHTS_46300.S3M",
+            tempo: 175,
+            notes: [329.63, 392.00, 493.88, 659.25, 587.33, 493.88, 392.00, 329.63, 293.66, 369.99, 440.00, 587.33]
+        }
+    ];
+
+    let audioCtx = null;
+    let isPlaying = false;
+    let currentTrackIdx = 0;
+    let stepIndex = 0;
+    let secondsElapsed = 0;
+    let synthInterval = null;
+    let timerInterval = null;
+
+    // Crear barras del visualizador
+    const visualizer = document.getElementById('wa-visualizer');
+    const barCount = 24;
+    const bars = [];
+    for (let i = 0; i < barCount; i++) {
+        const b = document.createElement('div');
+        b.className = 'v-bar';
+        visualizer.appendChild(b);
+        bars.push(b);
+    }
+
+    function playChiptuneNote(freq) {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
         }
 
-        function restartQuiz() {
-            currentQuestionIdx = 0;
-            score = 0;
-            document.getElementById('quiz-score').textContent = `0 / ${quizData.length}`;
-            document.getElementById('quiz-result').classList.add('hidden');
-            document.getElementById('quiz-body').classList.remove('hidden');
-            loadQuestion();
-        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
 
-        // Cargar primera pregunta al iniciar
-        loadQuestion();
-    </script>
+        // Onda cuadrada/sierra típica de consola retro
+        osc.type = stepIndex % 4 === 0 ? 'sawtooth' : 'square';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.15);
+
+        // Animar visualizador
+        bars.forEach((bar, idx) => {
+            const h = Math.max(4, Math.floor(Math.random() * 26) - Math.abs(idx - (stepIndex % barCount)));
+            bar.style.height = h + 'px';
+        });
+    }
+
+    function startWinamp() {
+        if (isPlaying) return;
+        isPlaying = true;
+        document.getElementById('wa-play').classList.add('playing');
+        const track = tracks[currentTrackIdx];
+        document.getElementById('wa-title').textContent = track.title;
+
+        synthInterval = setInterval(() => {
+            const freq = track.notes[stepIndex % track.notes.length];
+            playChiptuneNote(freq);
+            stepIndex++;
+        }, track.tempo);
+
+        timerInterval = setInterval(() => {
+            secondsElapsed++;
+            const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+            const secs = String(secondsElapsed % 60).padStart(2, '0');
+            document.getElementById('wa-timer').textContent = `${mins}:${secs}`;
+        }, 1000);
+    }
+
+    function pauseWinamp() {
+        isPlaying = false;
+        document.getElementById('wa-play').classList.remove('playing');
+        clearInterval(synthInterval);
+        clearInterval(timerInterval);
+        bars.forEach(b => b.style.height = '4px');
+    }
+
+    function stopWinamp() {
+        pauseWinamp();
+        secondsElapsed = 0;
+        stepIndex = 0;
+        document.getElementById('wa-timer').textContent = '00:00';
+    }
+
+    document.getElementById('wa-play').addEventListener('click', startWinamp);
+    document.getElementById('wa-pause').addEventListener('click', pauseWinamp);
+    document.getElementById('wa-stop').addEventListener('click', stopWinamp);
+
+    document.getElementById('wa-next').addEventListener('click', () => {
+        const wasPlaying = isPlaying;
+        stopWinamp();
+        currentTrackIdx = (currentTrackIdx + 1) % tracks.length;
+        document.getElementById('wa-title').textContent = tracks[currentTrackIdx].title;
+        if (wasPlaying) startWinamp();
+    });
+
+    document.getElementById('wa-prev').addEventListener('click', () => {
+        const wasPlaying = isPlaying;
+        stopWinamp();
+        currentTrackIdx = (currentTrackIdx - 1 + tracks.length) % tracks.length;
+        document.getElementById('wa-title').textContent = tracks[currentTrackIdx].title;
+        if (wasPlaying) startWinamp();
+    });
+</script>
 </body>
 </html>
