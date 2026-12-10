@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduardo Camavinga | #6 Real Madrid & Francia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos deportivos y trofeos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        madrid: {
+                            navy: '#0A1128',
+                            dark: '#050914',
+                            card: '#111B36',
+                            gold: '#FEBE10',
+                            goldLight: '#FFE082',
+                            blue: '#00529F',
+                        },
+                        france: {
+                            blue: '#002395',
+                            red: '#ED2939',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para animaciones y efectos visuales */
+        body {
+            background-color: #050914;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF3C4 0%, #FEBE10 50%, #D99B00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-bg-pattern {
+            background-image: 
+                radial-gradient(circle at 80% 20%, rgba(254, 190, 16, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 15% 75%, rgba(0, 82, 159, 0.25) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(10, 17, 40, 0.85), #050914);
+        }
+
+        /* Animación de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tarjetas Flip 3D para datos curiosos */
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner,
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Línea tricolor sutil (Francia) + Dorado (Real Madrid) */
+        .tricolor-bar {
+            background: linear-gradient(90deg, #002395 0%, #002395 33%, #FFFFFF 33%, #FFFFFF 66%, #ED2939 66%, #ED2939 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-madrid-gold selection:text-madrid-dark">
+
+    <!-- ==================== NAVEGACIÓN ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-madrid-dark/80 backdrop-blur-md border-b border-white/10">
+        <!-- Franja superior sutil tricolor -->
+        <div class="h-1 w-full tricolor-bar opacity-80"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Marca Personal -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-madrid-gold to-amber-600 flex items-center justify-center text-madrid-dark font-display font-black text-xl shadow-lg shadow-madrid-gold/20 group-hover:scale-105 transition-transform">
+                        EC6
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold tracking-wider text-white text-base sm:text-lg block leading-none">CAMAVINGA</span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-madrid-gold font-semibold">Madrid • France</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#inicio" class="hover:text-madrid-gold transition-colors py-2">Inicio</a>
+                    <a href="#biografia" class="hover:text-madrid-gold transition-colors py-2">Biografía</a>
+                    <a href="#trayectoria" class="hover:text-madrid-gold transition-colors py-2">Trayectoria</a>
+                    <a href="#palmares" class="hover:text-madrid-gold transition-colors py-2">Palmarés</a>
+                    <a href="#estadisticas" class="hover:text-madrid-gold transition-colors py-2">Estadísticas</a>
+                    <a href="#estilo" class="hover:text-madrid-gold transition-colors py-2">Estilo de Juego</a>
+                    <a href="#trivia" class="px-4 py-2 rounded-full bg-white/10 hover:bg-madrid-gold hover:text-madrid-dark text-white font-semibold transition-all">
+                        Trivia & Datos
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-madrid-gold focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-madrid-navy border-b border-white/10 px-4 pt-2 pb-6 space-y-1">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Inicio</a>
+            <a href="#biografia" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Biografía</a>
+            <a href="#trayectoria" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Trayectoria</a>
+            <a href="#palmares" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Palmarés</a>
+            <a href="#estadisticas" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Estadísticas</a>
+            <a href="#estilo" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Estilo de Juego</a>
+            <a href="#trivia" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-madrid-gold bg-madrid-gold/10 mt-2">Momentos Icónicos & Trivia</a>
+        </div>
+    </header>
+
+    <!-- ==================== SECCIÓN HERO ==================== -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 hero-bg-pattern overflow-hidden">
+        <!-- Número gigante decorativo de fondo -->
+        <div aria-hidden="true" class="pointer-events-none select-none absolute -right-10 top-1/2 -translate-y-1/2 font-display font-black text-[22rem] sm:text-[30rem] lg:text-[38rem] leading-none text-white/[0.025]">
+            6
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Izquierda: Información Principal -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Badges Club & Selección -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-madrid-gold/40 text-madrid-gold text-xs font-bold uppercase tracking-wider">
+                            <i class="fas fa-crown"></i> Real Madrid C.F. • Dorsal #6
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-france-blue/40 border border-blue-400/30 text-blue-200 text-xs font-semibold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-france-red"></span> Selección de Francia
+                        </span>
+                    </div>
+
+                    <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] uppercase">
+                        <span class="block text-white">Eduardo</span>
+                        <span class="block gold-gradient-text">Camavinga</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Energía inagotable, elegancia técnica y versatilidad total. De refugiado en Angola a conquistar Europa con el <strong class="text-white">Real Madrid</strong> y brillar con <strong class="text-white">Les Bleus</strong>.
+                    </p>
+
+                    <!-- Ficha Rápida de Atributos -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0 pt-2">
+                        <div class="bg-madrid-card/80 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                            <span class="text-xs text-slate-400 block uppercase tracking-wider">Dorsal Actual</span>
+                            <span class="font-display font-extrabold text-xl sm:text-2xl text-madrid-gold">#6</span>
+                            <span class="text-[11px] text-slate-400 block">Antes #12 y #25</span>
+                        </div>
+                        <div class="bg-madrid-card/80 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                            <span class="text-xs text-slate-400 block uppercase tracking-wider">Posición</span>
+                            <span class="font-display font-bold text-sm sm:text-base text-white mt-1 block">Pivote / Interior</span>
+                            <span class="text-[11px] text-madrid-gold block">& Lateral Izq.</span>
+                        </div>
+                        <div class="bg-madrid-card/80 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                            <span class="text-xs text-slate-400 block uppercase tracking-wider">Nacimiento</span>
+                            <span class="font-display font-bold text-sm sm:text-base text-white mt-1 block">10 Nov 2002</span>
+                            <span class="text-[11px] text-slate-400 block">Cabinda / Francia</span>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
+                        <a href="#biografia" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-madrid-gold to-amber-500 text-madrid-dark font-display font-bold text-sm uppercase tracking-wider shadow-xl shadow-madrid-gold/20 hover:shadow-madrid-gold/40 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            Explorar Perfil <i class="fas fa-arrow-down"></i>
+                        </a>
+                        <a href="#estadisticas" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-display font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-chart-radar text-madrid-gold"></i> Ver Atributos
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjeta Visual Estilo "Player Card / Camiseta" -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm sm:max-w-md">
+                        <!-- Halo luminoso -->
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-madrid-gold/30 via-france-blue/30 to-white/20 rounded-3xl blur-2xl opacity-70"></div>
+                        
+                        <!-- Tarjeta Principal del Jugador -->
+                        <div class="relative rounded-3xl bg-gradient-to-b from-slate-100 via-white to-slate-200 text-madrid-dark p-6 sm:p-8 shadow-2xl border-2 border-madrid-gold/60 overflow-hidden">
+                            <!-- Detalle dorado superior -->
+                            <div class="flex justify-between items-start border-b border-slate-300 pb-4">
+                                <div>
+                                    <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-madrid-blue">Real Madrid C.F.</span>
+                                    <h2 class="font-display font-black text-2xl sm:text-3xl tracking-tight text-madrid-dark mt-0.5">CAMAVINGA</h2>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-display font-black text-4xl sm:text-5xl text-madrid-gold drop-shadow-sm leading-none">6</span>
+                                    <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-500">Med. / Lat.</span>
+                                </div>
+                            </div>
+
+                            <!-- Ilustración Estilizada / Silueta + Escudo Tipográfico -->
+                            <div class="my-6 relative h-56 sm:h-64 rounded-2xl bg-gradient-to-br from-madrid-navy via-madrid-blue to-slate-900 flex flex-col items-center justify-center overflow-hidden p-4 text-white">
+                                <!-- Líneas tácticas de campo SVG -->
+                                <svg class="absolute inset-0 w-full h-full opacity-15" viewBox="0 0 400 260" fill="none">
+                                    <circle cx="200" cy="130" r="65" stroke="white" stroke-width="2"/>
+                                    <line x1="200" y1="0" x2="200" y2="260" stroke="white" stroke-width="2"/>
+                                    <rect x="10" y="10" width="380" height="240" rx="12" stroke="white" stroke-width="2"/>
+                                </svg>
+
+                                <!-- Camiseta SVG estilizada con dorsal 6 -->
+                                <svg class="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-2xl transform hover:scale-105 transition-transform duration-500" viewBox="0 0 200 200">
+                                    <defs>
+                                        <linearGradient id="jerseyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#FFFFFF"/>
+                                            <stop offset="100%" stop-color="#E2E8F0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Cuerpo camiseta -->
+                                    <path d="M55 35 L80 25 Q100 38 120 25 L145 35 L180 65 L160 92 L142 78 L142 175 Q100 182 58 175 L58 78 L40 92 L20 65 Z" fill="url(#jerseyGrad)" stroke="#FEBE10" stroke-width="3"/>
+                                    <!-- Ribetes dorados y azul marino -->
+                                    <path d="M80 25 Q100 42 120 25" fill="none" stroke="#0A1128" stroke-width="4"/>
+                                    <line x1="58" y1="85" x2="58" y2="170" stroke="#FEBE10" stroke-width="2.5"/>
+                                    <line x1="142" y1="85" x2="142" y2="170" stroke="#FEBE10" stroke-width="2.5"/>
+                                    <!-- Nombre y Dorsal -->
+                                    <text x="100" y="68" text-anchor="middle" fill="#0A1128" font-family="Montserrat, sans-serif" font-weight="800" font-size="11" letter-spacing="1.5">CAMAVINGA</text>
+                                    <text x="100" y="138" text-anchor="middle" fill="#0A1128" font-family="Montserrat, sans-serif" font-weight="900" font-size="68">6</text>
+                                    <text x="100" y="138" text-anchor="middle" fill="none" stroke="#FEBE10" stroke-width="1.5" font-family="Montserrat, sans-serif" font-weight="900" font-size="68">6</text>
+                                </svg>
+
+                                <div class="mt-2 flex items-center gap-2 text-xs font-semibold text-madrid-gold bg-black/30 px-3 py-1 rounded-full backdrop-blur-sm">
+                                    <i class="fas fa-bolt"></i> "Cama-Oh!" — Todoterreno Total
+                                </div>
+                            </div>
+
+                            <!-- Pie de tarjeta con datos físicos -->
+                            <div class="grid grid-cols-3 text-center pt-2 border-t border-slate-300 text-xs">
+                                <div>
+                                    <span class="text-slate-500 block font-medium">Altura</span>
+                                    <strong class="font-display font-extrabold text-sm text-madrid-dark">1,82 m</strong>
+                                </div>
+                                <div class="border-x border-slate-300">
+                                    <span class="text-slate-500 block font-medium">Pie Hábil</span>
+                                    <strong class="font-display font-extrabold text-sm text-madrid-dark">Izquierdo</strong>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500 block font-medium">Internacional</span>
+                                    <strong class="font-display font-extrabold text-sm text-france-blue">Francia 🇫🇷</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN BIOGRAFÍA ==================== -->
+    <section id="biografia" class="py-20 sm:py-28 bg-madrid-navy/60 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal max-w-3xl mb-14">
+                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Historia de Superación</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+                    De Cabinda a la cima del <span class="gold-gradient-text">fútbol mundial</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Narrativa Biográfica -->
+                <div class="lg:col-span-7 space-y-6 text-slate-300 text-base sm:text-lg leading-relaxed reveal">
+                    <p>
+                        <strong class="text-white">Eduardo Celmi Camavinga</strong> nació el <strong class="text-madrid-gold">10 de noviembre de 2002</strong> en un campo de refugiados en <strong class="text-white">Cabinda (Angola)</strong>, hijo de padres congoleños que huían de la guerra civil. Con apenas dos años de edad, su familia emigró a Francia en busca de un futuro mejor, estableciéndose finalmente en la localidad bretona de <strong class="text-white">Fougères</strong>.
+                    </p>
+                    <p>
+                        En su infancia, Eduardo practicó judo antes de enamorarse definitivamente del balón en el club local <em>Drapeau-Fougères</em>. En 2013, un incendio devastó la vivienda familiar destruyendo todas sus pertenencias; aquel día, su padre Celestino le dijo una frase que marcaría su carrera: <em class="text-madrid-goldLight font-medium">"Tú eres quien va a levantar a esta familia"</em>.
+                    </p>
+                    <p>
+                        Ese mismo año ingresó en la prestigiosa cantera del <strong class="text-white">Stade Rennais</strong>. Su talento precoz quemó etapas a velocidad vertiginosa hasta debutar en la Ligue 1 con apenas 16 años, deslumbrando a toda Europa y sellando en agosto de 2021 su fichaje por el <strong class="text-white">Real Madrid</strong>, donde heredó primero el dorsal #25, luego el histórico #12 de Marcelo y finalmente el emblemático <strong class="text-madrid-gold">#6</strong>.
+                    </p>
+                </div>
+
+                <!-- Tarjetas de Hitos Personales -->
+                <div class="lg:col-span-5 space-y-4 reveal">
+                    <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-globe-africa"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-white text-lg">Raíces y Resiliencia</h3>
+                                <p class="text-sm text-slate-400 mt-1">Nacido en Cabinda (Angola) y criado en Bretaña, obtuvo la nacionalidad francesa en noviembre de 2019.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-white text-lg">Pasado en el Judo</h3>
+                                <p class="text-sm text-slate-400 mt-1">Su equilibrio corporal, agilidad en las caídas y capacidad para ganar duelos cuerpo a cuerpo nacen de sus años en el tatami.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-white text-lg">Compromiso Social</h3>
+                                <p class="text-sm text-slate-400 mt-1">Impulsor de proyectos educativos y deportivos en Angola para ofrecer oportunidades a niños en situación vulnerable.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN TRAYECTORIA ==================== -->
+    <section id="trayectoria" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Evolución Profesional</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+                    Trayectoria <span class="gold-gradient-text">Meteórica</span>
+                </h2>
+                <p class="text-slate-400 mt-3 text-base sm:text-lg">
+                    Tres etapas que explican cómo un adolescente rompió todos los récords de precocidad hasta asentarse en la élite mundial.
+                </p>
+            </div>
+
+            <!-- Grid / Línea de Tiempo de Etapas -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Etapa 1: Stade Rennais -->
+                <article class="reveal group rounded-3xl bg-madrid-card border border-white/10 hover:border-red-500/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-red-500/15 text-red-400 font-display font-bold text-xs tracking-wider">2019 — 2021</span>
+                            <div class="w-11 h-11 rounded-2xl bg-red-600/20 text-red-400 flex items-center justify-center font-display font-black text-lg">
+                                SRFC
+                            </div>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-red-400 transition-colors">Stade Rennais F.C.</h3>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-1">La Irrupción del Prodigio</p>
+                        
+                        <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
+                            Firmó su primer contrato profesional con 16 años y un mes, convirtiéndose en el profesional más joven en la historia del club. En agosto de 2019 dio una exhibición histórica ante el PSG con asistencia incluida, siendo elegido Jugador del Mes de la Ligue 1.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                        <span><strong class="text-white font-bold">88</strong> Partidos oficiales</span>
+                        <span class="text-red-400 font-semibold">Debut Champions 2020</span>
+                    </div>
+                </article>
+
+                <!-- Etapa 2: Real Madrid -->
+                <article class="reveal group rounded-3xl bg-gradient-to-b from-madrid-card to-[#162347] border-2 border-madrid-gold/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-2xl shadow-madrid-gold/10 relative">
+                    <div class="absolute -top-3.5 right-6 bg-madrid-gold text-madrid-dark font-display font-extrabold text-[11px] uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                        Club Actual • #6
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-madrid-gold/20 text-madrid-gold font-display font-bold text-xs tracking-wider">2021 — PRESENTE</span>
+                            <div class="w-11 h-11 rounded-2xl bg-madrid-gold/20 text-madrid-gold flex items-center justify-center text-lg">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-madrid-gold transition-colors">Real Madrid C.F.</h3>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-madrid-gold/80 mt-1">Conquista Europea y Consolidación</p>
+                        
+                        <p class="text-slate-200 text-sm sm:text-base mt-4 leading-relaxed">
+                            Llegó el último día del mercado de 2021 y marcó a los 6 minutos de su debut en el Bernabéu. Pieza clave como revulsivo en las remontadas de la 14ª Champions League y titular indiscutible en la conquista de la 15ª Copa de Europa.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-slate-300">
+                        <span><strong class="text-madrid-gold font-bold">2x</strong> Champions League</span>
+                        <span class="text-madrid-gold font-semibold">Santiago Bernabéu</span>
+                    </div>
+                </article>
+
+                <!-- Etapa 3: Selección de Francia -->
+                <article class="reveal group rounded-3xl bg-madrid-card border border-white/10 hover:border-blue-500/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-blue-500/20 text-blue-300 font-display font-bold text-xs tracking-wider">2020 — PRESENTE</span>
+                            <div class="w-11 h-11 rounded-2xl bg-france-blue/40 text-blue-300 flex items-center justify-center font-display font-black text-sm border border-blue-400/30">
+                                FFF
+                            </div>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-blue-400 transition-colors">Selección de Francia</h3>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-1">Récord Centenario con Les Bleus</p>
+                        
+                        <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
+                            Debutó con la absoluta en septiembre de 2020 con 17 años y 9 meses, siendo el internacional francés más joven desde 1914. Anotó un golazo de chilena en su primera titularidad y fue subcampeón del Mundial de Catar 2022 y semifinalista en la Euro 2024.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                        <span><strong class="text-white font-bold">Subcampeón</strong> Mundial 2022</span>
+                        <span class="text-blue-400 font-semibold">Les Bleus 🇫🇷</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN PALMARÉS ==================== -->
+    <section id="palmares" class="py-20 sm:py-28 bg-madrid-navy/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+                <div>
+                    <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Vitrina de Trofeos</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+                        Palmarés <span class="gold-gradient-text">Dorado</span>
+                    </h2>
+                </div>
+                <p class="text-slate-400 max-w-md text-sm sm:text-base">
+                    Con poco más de veinte años, ya ha conquistado todos los títulos posibles a nivel de clubes con el Real Madrid.
+                </p>
+            </div>
+
+            <!-- Cuadrícula de Trofeos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                
+                <!-- Trofeo 1 -->
+                <div class="reveal rounded-2xl bg-gradient-to-br from-madrid-card to-madrid-dark border border-madrid-gold/40 p-6 relative overflow-hidden group hover:border-madrid-gold transition-all">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-madrid-gold">2x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">UEFA Champions League</h3>
+                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-madrid-goldLight text-xs font-semibold">2021-22</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-madrid-goldLight text-xs font-semibold">2023-24</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 2 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-white">2x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">LaLiga EA Sports</h3>
+                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2021-22</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2023-24</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 3 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-white">2x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">Mundial de Clubes / Intercontinental</h3>
+                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2022</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2024</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 4 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-white">2x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">Supercopa de Europa</h3>
+                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2022</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2024</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 5 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-white">1x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">Copa del Rey</h3>
+                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2022-23</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 6 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-white">2x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">Supercopa de España</h3>
+                    <p class="text-xs text-slate-400 mt-1">Real Madrid C.F.</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2022</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2024</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 7 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-blue-400/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-blue-400">1x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">UEFA Nations League</h3>
+                    <p class="text-xs text-slate-400 mt-1">Selección de Francia 🇫🇷</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-blue-500/15 text-blue-300 text-xs font-semibold">2020-21</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 8 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-red-400/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-red-500/15 text-red-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-red-400">1x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">Copa de Francia</h3>
+                    <p class="text-xs text-slate-400 mt-1">Stade Rennais F.C.</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-red-500/15 text-red-300 text-xs font-semibold">2018-19</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN ESTADÍSTICAS & RADAR INTERACTIVO ==================== -->
+    <section id="estadisticas" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Rendimiento & Perfil Técnico</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+                    Estadísticas y <span class="gold-gradient-text">Radar de Habilidades</span>
+                </h2>
+            </div>
+
+            <!-- 4 KPIs Destacados -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-14 reveal">
+                <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 text-center">
+                    <span class="text-madrid-gold text-2xl mb-2 block"><i class="fas fa-futbol"></i></span>
+                    <span class="font-display font-black text-3xl sm:text-4xl text-white block">+270</span>
+                    <span class="text-xs sm:text-sm text-slate-400 mt-1 block">Partidos Profesionales</span>
+                </div>
+                <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 text-center">
+                    <span class="text-madrid-gold text-2xl mb-2 block"><i class="fas fa-trophy"></i></span>
+                    <span class="font-display font-black text-3xl sm:text-4xl text-madrid-gold block">12+</span>
+                    <span class="text-xs sm:text-sm text-slate-400 mt-1 block">Títulos Oficiales</span>
+                </div>
+                <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 text-center">
+                    <span class="text-blue-400 text-2xl mb-2 block"><i class="fas fa-percentage"></i></span>
+                    <span class="font-display font-black text-3xl sm:text-4xl text-white block">91.4%</span>
+                    <span class="text-xs sm:text-sm text-slate-400 mt-1 block">Precisión en el Pase</span>
+                </div>
+                <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 text-center">
+                    <span class="text-emerald-400 text-2xl mb-2 block"><i class="fas fa-ruler-vertical"></i></span>
+                    <span class="font-display font-black text-3xl sm:text-4xl text-white block">1,82 m</span>
+                    <span class="text-xs sm:text-sm text-slate-400 mt-1 block">Potencia y Alcance</span>
+                </div>
+            </div>
+
+            <!-- Contenedor Principal: Radar SVG Interactivo + Barras de Atributos -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-madrid-card/70 border border-white/10 rounded-3xl p-6 sm:p-10 reveal">
+                
+                <!-- Gráfico Radar SVG Interactivo -->
+                <div class="lg:col-span-6 flex flex-col items-center">
+                    <!-- Selector de Rol para ver el radar dinámicamente -->
+                    <div class="inline-flex p-1 rounded-xl bg-madrid-dark border border-white/10 mb-6">
+                        <button type="button" onclick="updateRadar('mediocentro')" id="btn-role-mediocentro" class="role-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider bg-madrid-gold text-madrid-dark transition-all">
+                            Mediocentro Total
+                        </button>
+                        <button type="button" onclick="updateRadar('lateral')" id="btn-role-lateral" class="role-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white transition-all">
+                            Lateral Izquierdo
+                        </button>
+                    </div>
+
+                    <div class="relative w-full max-w-[360px] aspect-square flex items-center justify-center">
+                        <svg id="radar-svg" viewBox="0 0 360 360" class="w-full h-full overflow-visible">
+                            <!-- Redes hexagonales de fondo -->
+                            <g stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="none">
+                                <polygon points="180,40 301,110 301,250 180,320 59,250 59,110" />
+                                <polygon points="180,75 271,127.5 271,232.5 180,285 89,232.5 89,127.5" />
+                                <polygon points="180,110 240.5,145 240.5,215 180,250 119.5,215 119.5,145" />
+                                <polygon points="180,145 210,162.5 210,197.5 180,215 150,197.5 150,162.5" />
+                                <!-- Ejes -->
+                                <line x1="180" y1="40" x2="180" y2="320" />
+                                <line x1="59" y1="110" x2="301" y2="250" />
+                                <line x1="301" y1="110" x2="59" y2="250" />
+                            </g>
+
+                            <!-- Polígono de datos dinámico -->
+                            <polygon id="radar-polygon" points="180,48 292,115 289,243 180,305 68,244 65,114" fill="rgba(254, 190, 16, 0.25)" stroke="#FEBE10" stroke-width="3" class="transition-all duration-500 ease-out" />
+
+                            <!-- Puntos en los vértices -->
+                            <g id="radar-dots" fill="#FEBE10" stroke="#050914" stroke-width="2"></g>
+
+                            <!-- Etiquetas de atributos -->
+                            <text x="180" y="24" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">VERSATILIDAD</text>
+                            <text x="312" y="106" text-anchor="start" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">RECUPERACIÓN</text>
+                            <text x="312" y="262" text-anchor="start" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">CONDUCCIÓN</text>
+                            <text x="180" y="344" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">PASE</text>
+                            <text x="48" y="262" text-anchor="end" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">RESISTENCIA</text>
+                            <text x="48" y="106" text-anchor="end" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">REGATE</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Barras de Progreso Detalladas -->
+                <div class="lg:col-span-6 space-y-5" id="skill-bars-container">
+                    <div>
+                        <h3 id="role-title" class="font-display font-extrabold text-xl sm:text-2xl text-white">Perfil: Mediocentro Total (Pivote / Interior)</h3>
+                        <p id="role-desc" class="text-sm text-slate-400 mt-1">
+                            Dominio absoluto de las transiciones, robo limpio al suelo y capacidad para romper líneas rivales mediante conducción vertical.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-2" id="bars-list">
+                        <!-- Renderizado dinámico mediante JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN ESTILO DE JUEGO ==================== -->
+    <section id="estilo" class="py-20 sm:py-28 bg-madrid-navy/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14 reveal">
+                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Análisis Táctico</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+                    ¿Por qué Camavinga es <span class="gold-gradient-text">único en el mundo</span>?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="reveal p-7 rounded-3xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-xl mb-5">
+                        <i class="fas fa-magnet"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">El Arte del Tackle Limpio</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Posee una coordinación milimétrica para lanzarse al suelo en el momento exacto, rebañando el balón al rival sin cometer falta e iniciando el contragolpe en un mismo movimiento.
+                    </p>
+                </div>
+
+                <div class="reveal p-7 rounded-3xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Conducción Rompe-Líneas</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Su zancada elástica y su control orientado con la pierna izquierda le permiten girar bajo presión en espacios reducidos y superar dos líneas de presión con una sola arrancada.
+                    </p>
+                </div>
+
+                <div class="reveal p-7 rounded-3xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Navaja Suiza Táctica</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Rinde al máximo nivel como pivote posicional, interior box-to-box o lateral izquierdo de recorrido largo, ofreciendo superioridad numérica por dentro cuando el equipo tiene el balón.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN MOMENTOS ICÓNICOS & TRIVIA ==================== -->
+    <section id="trivia" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Cultura Camavinga</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+                    Momentos Icónicos & <span class="gold-gradient-text">Quiz Fan</span>
+                </h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Toca o pasa el cursor sobre las tarjetas para descubrir sus curiosidades y pon a prueba cuánto sabes de él.
+                </p>
+            </div>
+
+            <!-- 3 Tarjetas Flip Interactivas -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 reveal">
+                <!-- Flip Card 1 -->
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-madrid-card to-madrid-navy border border-madrid-gold/40 p-7 flex flex-col justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-madrid-gold">Dato Curioso #01</span>
+                            <div>
+                                <i class="fas fa-arrows-alt-h text-3xl text-madrid-gold mb-3"></i>
+                                <h3 class="font-display font-extrabold text-xl text-white">"Camavinga de..."</h3>
+                            </div>
+                            <span class="text-xs text-slate-400 flex items-center gap-1.5"><i class="fas fa-sync-alt"></i> Toca para girar</span>
+                        </div>
+                        <div class="flip-card-back bg-madrid-gold text-madrid-dark p-7 flex flex-col justify-center">
+                            <h4 class="font-display font-black text-lg mb-2">El Meme Viral del Madridismo</h4>
+                            <p class="text-sm font-medium leading-relaxed">
+                                Tras brillar como lateral izquierdo de emergencia tanto en el Real Madrid como en la final del Mundial 2022, nació el famoso meme de poner a Camavinga en cualquier profesión: portero, árbitro, piloto o presidente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Card 2 -->
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-madrid-card to-madrid-navy border border-blue-400/40 p-7 flex flex-col justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Dato Curioso #02</span>
+                            <div>
+                                <i class="fas fa-history text-3xl text-blue-400 mb-3"></i>
+                                <h3 class="font-display font-extrabold text-xl text-white">Récord de 106 Años</h3>
+                            </div>
+                            <span class="text-xs text-slate-400 flex items-center gap-1.5"><i class="fas fa-sync-alt"></i> Toca para girar</span>
+                        </div>
+                        <div class="flip-card-back bg-france-blue text-white p-7 flex flex-col justify-center border border-blue-300/40">
+                            <h4 class="font-display font-black text-lg mb-2">Historia con Les Bleus</h4>
+                            <p class="text-sm leading-relaxed">
+                                Al debutar con Francia en septiembre de 2020 con 17 años y 303 días, rompió una marca vigente desde 1914 (Maurice Gastiger), convirtiéndose en el debutante más joven tras la Primera Guerra Mundial.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Card 3 -->
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-madrid-card to-madrid-navy border border-emerald-400/40 p-7 flex flex-col justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Dato Curioso #03</span>
+                            <div>
+                                <i class="fas fa-glasses text-3xl text-emerald-400 mb-3"></i>
+                                <h3 class="font-display font-extrabold text-xl text-white">Icono de Estilo & Moda</h3>
+                            </div>
+                            <span class="text-xs text-slate-400 flex items-center gap-1.5"><i class="fas fa-sync-alt"></i> Toca para girar</span>
+                        </div>
+                        <div class="flip-card-back bg-slate-100 text-madrid-dark p-7 flex flex-col justify-center">
+                            <h4 class="font-display font-black text-lg mb-2">De la Cancha a la Pasarela</h4>
+                            <p class="text-sm font-medium leading-relaxed">
+                                Además de su icónica celebración llevándose las manos a sus gafas imaginarias o bailando con Vinícius y Rodrygo, Camavinga hizo historia al desfilar como modelo para Balenciaga en la Semana de la Moda de París.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Interactivo -->
+            <div class="max-w-3xl mx-auto rounded-3xl bg-madrid-card border border-madrid-gold/30 p-6 sm:p-10 shadow-2xl reveal">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-madrid-gold text-madrid-dark flex items-center justify-center font-display font-black">
+                            <i class="fas fa-question"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-lg sm:text-xl text-white">Desafío Camavinga</h3>
+                            <span id="quiz-progress" class="text-xs text-madrid-gold font-semibold">Pregunta 1 de 4</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 block">Puntuación</span>
+                        <span id="quiz-score" class="font-display font-black text-xl text-madrid-gold">0 / 4</span>
+                    </div>
+                </div>
+
+                <!-- Contenedor de la Pregunta -->
+                <div id="quiz-body">
+                    <h4 id="quiz-question" class="font-display font-bold text-lg sm:text-xl text-white mb-6">
+                        Cargando pregunta...
+                    </h4>
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Opciones generadas por JS -->
+                    </div>
+                    <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl text-sm font-medium"></div>
+                    <div class="mt-6 flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-madrid-gold text-madrid-dark font-display font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition-colors">
+                            Siguiente Pregunta <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pantalla Final del Quiz -->
+                <div id="quiz-result" class="hidden text-center py-6 space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-madrid-gold/20 text-madrid-gold flex items-center justify-center text-3xl mx-auto">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h4 id="result-title" class="font-display font-black text-2xl text-white">¡Quiz Completado!</h4>
+                    <p id="result-message" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto"></p>
+                    <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-madrid-gold text-madrid-dark font-display font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition-colors">
+                        <i class="fas fa-redo mr-1.5"></i> Volver a Jugar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-madrid-dark border-t border-white/10 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-madrid-gold to-amber-600 flex items-center justify-center text-madrid-dark font-display font-black text-xl">
+                        EC6
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-white tracking-wider text-lg block">EDUARDO CAMAVINGA</span>
+                        <span class="text-xs text-slate-400">Página Tributo de Aficionados • Real Madrid & Francia</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+                    <a href="#inicio" class="hover:text-madrid-gold transition-colors">Inicio</a>
+                    <a href="#biografia" class="hover:text-madrid-gold transition-colors">Biografía</a>
+                    <a href="#trayectoria" class="hover:text-madrid-gold transition-colors">Trayectoria</a>
+                    <a href="#palmares" class="hover:text-madrid-gold transition-colors">Palmarés</a>
+                    <a href="#estadisticas" class="hover:text-madrid-gold transition-colors">Estadísticas</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Tributo Fan a Eduardo Camavinga (#6). Diseñado con pasión por el fútbol.</p>
+                <p class="text-slate-400">Sitio informativo no oficial creado con fines de homenaje deportivo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS INTERACTIVOS ==================== -->
+    <script>
+        // 1. Menú Móvil Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Animación Reveal al hacer Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. Gráfico Radar Interactivo y Barras de Atributos
+        const radarProfiles = {
+            mediocentro: {
+                title: 'Perfil: Mediocentro Total (Pivote / Interior)',
+                desc: 'Dominio absoluto de las transiciones, robo limpio al suelo y capacidad para romper líneas rivales mediante conducción vertical.',
+                stats: [
+                    { label: 'Versatilidad Táctica', value: 96 },
+                    { label: 'Recuperación y Tackle', value: 93 },
+                    { label: 'Conducción Progresiva', value: 92 },
+                    { label: 'Precisión en el Pase', value: 91 },
+                    { label: 'Resistencia Física', value: 95 },
+                    { label: 'Regate bajo Presión', value: 90 }
+                ]
+            },
+            lateral: {
+                title: 'Perfil: Lateral Izquierdo Invertido',
+                desc: 'Solidez defensiva en el 1 contra 1, recorrido constante por banda y asociación interior como un centrocampista extra.',
+                stats: [
+                    { label: 'Versatilidad Táctica', value: 98 },
+                    { label: 'Recuperación y Tackle', value: 94 },
+                    { label: 'Conducción Progresiva', value: 90 },
+                    { label: 'Precisión en el Pase', value: 89 },
+                    { label: 'Resistencia Física', value: 96 },
+                    { label: 'Regate bajo Presión', value: 88 }
+                ]
+            }
+        };
+
+        // Coordenadas base de los 6 ejes desde el centro (180, 180) con radio máximo 140
+        const radarAngles = [
+            -Math.PI / 2,              // Arriba (Versatilidad)
+            -Math.PI / 6,              // Arriba-Derecha (Recuperación)
+            Math.PI / 6,               // Abajo-Derecha (Conducción)
+            Math.PI / 2,               // Abajo (Pase)
+            (5 * Math.PI) / 6,         // Abajo-Izquierda (Resistencia)
+            -(5 * Math.PI) / 6         // Arriba-Izquierda (Regate)
+        ];
+
+        function updateRadar(roleKey) {
+            const profile = radarProfiles[roleKey];
+            if (!profile) return;
+
+            // Actualizar estilos de botones
+            document.querySelectorAll('.role-btn').forEach(btn => {
+                btn.classList.remove('bg-madrid-gold', 'text-madrid-dark');
+                btn.classList.add('text-slate-300');
+            });
+            const activeBtn = document.getElementById(`btn-role-${roleKey}`);
+            activeBtn.classList.add('bg-madrid-gold', 'text-madrid-dark');
+            activeBtn.classList.remove('text-slate-300');
+
+            // Actualizar textos
+            document.getElementById('role-title').textContent = profile.title;
+            document.getElementById('role-desc').textContent = profile.desc;
+
+            // Calcular puntos del polígono SVG
+            const cx = 180, cy = 180, maxR = 140;
+            const points = [];
+            const dotsGroup = document.getElementById('radar-dots');
+            dotsGroup.innerHTML = '';
+
+            profile.stats.forEach((stat, i) => {
+                const ratio = stat.value / 100;
+                const x = cx + maxR * ratio * Math.cos(radarAngles[i]);
+                const y = cy + maxR * ratio * Math.sin(radarAngles[i]);
+                points.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', x.toFixed(1));
+                circle.setAttribute('cy', y.toFixed(1));
+                circle.setAttribute('r', '5');
+                dotsGroup.appendChild(circle);
+            });
+
+            document.getElementById('radar-polygon').setAttribute('points', points.join(' '));
+
+            // Renderizar barras de progreso
+            const barsList = document.getElementById('bars-list');
+            barsList.innerHTML = profile.stats.map(stat => `
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                        <span class="text-slate-200">${stat.label}</span>
+                        <span class="font-display font-extrabold text-madrid-gold">${stat.value} / 100</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-madrid-dark rounded-full overflow-hidden border border-white/5">
+                        <div class="h-full bg-gradient-to-r from-madrid-gold to-amber-400 rounded-full transition-all duration-500" style="width: ${stat.value}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Inicializar radar por defecto
+        updateRadar('mediocentro');
+
+        // 4. Lógica del Quiz Interactivo
+        const quizData = [
+            {
+                question: "¿En qué país nació Eduardo Camavinga en noviembre de 2002?",
+                options: ["Francia", "Angola", "República del Congo", "Senegal"],
+                correct: 1,
+                explanation: "¡Correcto! Nació en un campo de refugiados en Cabinda (Angola) antes de mudarse a Francia con dos años."
+            },
+            {
+                question: "¿Qué deporte practicó Camavinga en su infancia antes de dedicarse al fútbol?",
+                options: ["Baloncesto", "Atletismo", "Judo", "Tenis"],
+                correct: 2,
+                explanation: "¡Exacto! Practicó judo en Fougères, lo que explica su gran equilibrio y agilidad al caer."
+            },
+            {
+                question: "¿Qué dorsales ha llevado Eduardo Camavinga en el primer equipo del Real Madrid?",
+                options: ["#25, #12 y #6", "#16, #8 y #6", "#23, #14 y #6", "#18, #10 y #6"],
+                correct: 0,
+                explanation: "¡Muy bien! Debutó con el #25, heredó el #12 de Marcelo y posteriormente asumió el histórico #6."
+            },
+            {
+                question: "¿En qué club francés se formó y debutó profesionalmente a los 16 años?",
+                options: ["Olympique de Lyon", "AS Mónaco", "Stade Rennais", "LOSC Lille"],
+                correct: 2,
+                explanation: "¡Así es! Se formó en la cantera del Stade Rennais, rompiendo récords de precocidad en la Ligue 1."
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const q = quizData[currentQuestionIdx];
+            document.getElementById('quiz-progress').textContent = `Pregunta ${currentQuestionIdx + 1} de ${quizData.length}`;
+            document.getElementById('quiz-question').textContent = q.question;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button type="button" onclick="selectAnswer(${idx})" class="quiz-opt-btn text-left p-4 rounded-xl bg-madrid-dark border border-white/10 hover:border-madrid-gold/60 text-slate-200 font-medium text-sm sm:text-base transition-all flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-white/5 text-madrid-gold font-display font-bold text-xs flex items-center justify-center shrink-0">
+                        ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (answered) return;
+            answered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            const feedback = document.getElementById('quiz-feedback');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.classList.remove('border-white/10', 'bg-madrid-dark');
+                    btn.classList.add('bg-emerald-500/20', 'border-emerald-400', 'text-white');
+                } else if (idx === selectedIdx && selectedIdx !== q.correct) {
+                    btn.classList.remove('border-white/10', 'bg-madrid-dark');
+                    btn.classList.add('bg-red-500/20', 'border-red-400', 'text-red-200');
+                }
+            });
+
+            if (selectedIdx === q.correct) {
+                score++;
+                document.getElementById('quiz-score').textContent = `${score} / ${quizData.length}`;
+                feedback.className = 'mt-5 p-4 rounded-xl text-sm font-medium bg-emerald-500/15 border border-emerald-500/30 text-emerald-200';
+            } else {
+                feedback.className = 'mt-5 p-4 rounded-xl text-sm font-medium bg-red-500/15 border border-red-500/30 text-red-200';
+            }
+
+            feedback.textContent = q.explanation;
+            feedback.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.innerHTML = currentQuestionIdx < quizData.length - 1 
+                ? 'Siguiente Pregunta <i class="fas fa-arrow-right ml-1"></i>' 
+                : 'Ver Resultado Final <i class="fas fa-flag-checkered ml-1"></i>';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showFinalResult();
+            }
+        }
+
+        function showFinalResult() {
+            document.getElementById('quiz-body').classList.add('hidden');
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+
+            const title = document.getElementById('result-title');
+            const msg = document.getElementById('result-message');
+
+            if (score === quizData.length) {
+                title.textContent = `¡Pleno Absoluto! (${score}/${quizData.length})`;
+                msg.textContent = 'Eres un auténtico experto en Eduardo Camavinga. ¡Nivel titular en el Santiago Bernabéu!';
+            } else if (score >= 2) {
+                title.textContent = `¡Buen Partido! (${score}/${quizData.length})`;
+                msg.textContent = 'Conoces muy bien la historia y los récords del #6 del Real Madrid y de Francia.';
+            } else {
+                title.textContent = `¡Toca Entrenar! (${score}/${quizData.length})`;
+                msg.textContent = 'Repasa su biografía y trayectoria arriba e inténtalo de nuevo para lograr el 4/4.';
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIdx = 0;
+            score = 0;
+            document.getElementById('quiz-score').textContent = `0 / ${quizData.length}`;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Cargar primera pregunta al iniciar
+        loadQuestion();
+    </script>
+</body>
+</html>
