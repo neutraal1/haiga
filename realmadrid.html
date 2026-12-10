@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Madrid C.F. | Reyes de Europa & Santiago Bernabéu</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos deportivos y trofeos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        madrid: {
+                            navy: '#0A1128',
+                            dark: '#050914',
+                            card: '#111B36',
+                            gold: '#FEBE10',
+                            goldLight: '#FFE082',
+                            blue: '#00529F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050914;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF3C4 0%, #FEBE10 50%, #D99B00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-bg-pattern {
+            background-image: 
+                radial-gradient(circle at 80% 20%, rgba(254, 190, 16, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 15% 75%, rgba(0, 82, 159, 0.28) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(10, 17, 40, 0.85), #050914);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner,
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .royal-bar {
+            background: linear-gradient(90deg, #00529F 0%, #FFFFFF 35%, #FEBE10 65%, #00529F 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-madrid-gold selection:text-madrid-dark">
+
+    <!-- ==================== NAVEGACIÓN ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-madrid-dark/80 backdrop-blur-md border-b border-white/10">
+        <!-- Franja superior real -->
+        <div class="h-1 w-full royal-bar opacity-90"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Marca del Club -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-madrid-gold to-amber-600 flex items-center justify-center text-madrid-dark font-display font-black text-xl shadow-lg shadow-madrid-gold/20 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold tracking-wider text-white text-base sm:text-lg block leading-none">REAL MADRID</span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-madrid-gold font-semibold">15x Champions • 1902</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#inicio" class="hover:text-madrid-gold transition-colors py-2">Inicio</a>
+                    <a href="#historia" class="hover:text-madrid-gold transition-colors py-2">Historia</a>
+                    <a href="#eras" class="hover:text-madrid-gold transition-colors py-2">Eras Doradas</a>
+                    <a href="#palmares" class="hover:text-madrid-gold transition-colors py-2">Palmarés</a>
+                    <a href="#adn" class="hover:text-madrid-gold transition-colors py-2">ADN & Bernabéu</a>
+                    <a href="#trivia" class="hover:text-madrid-gold transition-colors py-2">Quiz</a>
+                    <a href="index.html" class="px-4 py-2 rounded-full bg-white/10 hover:bg-madrid-gold hover:text-madrid-dark border border-madrid-gold/40 text-white font-display font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5">
+                        ← Camavinga #6
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-madrid-gold focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-madrid-navy border-b border-white/10 px-4 pt-2 pb-6 space-y-1">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Inicio</a>
+            <a href="#historia" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Historia</a>
+            <a href="#eras" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Eras Doradas</a>
+            <a href="#palmares" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Palmarés</a>
+            <a href="#adn" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">ADN & Bernabéu</a>
+            <a href="#trivia" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-madrid-gold">Momentos Icónicos & Quiz</a>
+            <a href="index.html" class="mobile-link block px-4 py-3.5 rounded-xl text-base font-display font-bold text-madrid-dark bg-gradient-to-r from-madrid-gold to-amber-500 mt-3 text-center shadow-lg">
+                ← Volver a Eduardo Camavinga #6
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== SECCIÓN HERO ==================== -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 hero-bg-pattern overflow-hidden">
+        <!-- Número gigante decorativo de fondo -->
+        <div aria-hidden="true" class="pointer-events-none select-none absolute -right-10 top-1/2 -translate-y-1/2 font-display font-black text-[18rem] sm:text-[26rem] lg:text-[34rem] leading-none text-white/[0.025]">
+            15
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Izquierda: Información Principal -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-madrid-gold/40 text-madrid-gold text-xs font-bold uppercase tracking-wider">
+                            <i class="fas fa-trophy"></i> Mejor Club del Siglo XX • FIFA
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-madrid-blue/40 border border-blue-400/30 text-blue-200 text-xs font-semibold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-madrid-gold"></span> Fundado el 6 de marzo de 1902
+                        </span>
+                    </div>
+
+                    <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] uppercase">
+                        <span class="block text-white">Real Madrid</span>
+                        <span class="block gold-gradient-text">Club de Fútbol</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <em class="text-white font-semibold">"Hala Madrid y nada más"</em>. La casa de las remontadas imposibles, el templo del <strong class="text-white">Santiago Bernabéu</strong> y el club donde brillan estrellas como <strong class="text-madrid-gold">Eduardo Camavinga (#6)</strong>.
+                    </p>
+
+                    <!-- Ficha Rápida del Club -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0 pt-2">
+                        <div class="bg-madrid-card/80 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                            <span class="text-xs text-slate-400 block uppercase tracking-wider">Champions</span>
+                            <span class="font-display font-extrabold text-xl sm:text-2xl text-madrid-gold">15</span>
+                            <span class="text-[11px] text-slate-400 block">Récord absoluto</span>
+                        </div>
+                        <div class="bg-madrid-card/80 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                            <span class="text-xs text-slate-400 block uppercase tracking-wider">Ligas</span>
+                            <span class="font-display font-bold text-xl sm:text-2xl text-white">36</span>
+                            <span class="text-[11px] text-madrid-gold block">Campeón España</span>
+                        </div>
+                        <div class="bg-madrid-card/80 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
+                            <span class="text-xs text-slate-400 block uppercase tracking-wider">Estadio</span>
+                            <span class="font-display font-bold text-sm sm:text-base text-white mt-1 block">Bernabéu</span>
+                            <span class="text-[11px] text-slate-400 block">~85.000 esp.</span>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-3">
+                        <a href="#palmares" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-gradient-to-r from-madrid-gold to-amber-500 text-madrid-dark font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-madrid-gold/20 hover:shadow-madrid-gold/40 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            Vitrina de Trofeos <i class="fas fa-arrow-down"></i>
+                        </a>
+                        <a href="index.html" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-madrid-blue/40 hover:bg-madrid-blue/70 border border-madrid-gold/50 text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            ← Perfil Camavinga #6
+                        </a>
+                        <a href="https://neutraal1.github.io/haiga/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 hover:text-madrid-gold font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-external-link-alt text-madrid-gold"></i> Web Principal (GitHub)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjeta Institucional del Club -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm sm:max-w-md">
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-madrid-gold/35 via-madrid-blue/30 to-white/20 rounded-3xl blur-2xl opacity-75"></div>
+                        
+                        <div class="relative rounded-3xl bg-gradient-to-b from-slate-100 via-white to-slate-200 text-madrid-dark p-6 sm:p-8 shadow-2xl border-2 border-madrid-gold/60 overflow-hidden">
+                            <div class="flex justify-between items-start border-b border-slate-300 pb-4">
+                                <div>
+                                    <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-madrid-blue">Rey de Europa</span>
+                                    <h2 class="font-display font-black text-2xl sm:text-3xl tracking-tight text-madrid-dark mt-0.5">REAL MADRID</h2>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-display font-black text-4xl sm:text-5xl text-madrid-gold drop-shadow-sm leading-none">15</span>
+                                    <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-500">Orejonas</span>
+                                </div>
+                            </div>
+
+                            <!-- Emblema SVG Estilizado del Club -->
+                            <div class="my-6 relative h-56 sm:h-64 rounded-2xl bg-gradient-to-br from-madrid-navy via-madrid-blue to-slate-900 flex flex-col items-center justify-center overflow-hidden p-4 text-white">
+                                <svg class="absolute inset-0 w-full h-full opacity-15" viewBox="0 0 400 260" fill="none">
+                                    <circle cx="200" cy="130" r="85" stroke="#FEBE10" stroke-width="2"/>
+                                    <circle cx="200" cy="130" r="60" stroke="white" stroke-width="1.5"/>
+                                    <rect x="10" y="10" width="380" height="240" rx="12" stroke="white" stroke-width="2"/>
+                                </svg>
+
+                                <!-- Escudo geométrico minimalista dorado y blanco -->
+                                <svg class="w-36 h-36 sm:w-44 sm:h-44 drop-shadow-2xl transform hover:scale-105 transition-transform duration-500" viewBox="0 0 200 220">
+                                    <!-- Corona Real superior -->
+                                    <path d="M62 46 L72 24 L88 38 L100 18 L112 38 L128 24 L138 46 Z" fill="#FEBE10" stroke="#FFF3C4" stroke-width="1.5"/>
+                                    <rect x="62" y="47" width="76" height="8" rx="3" fill="#FEBE10"/>
+                                    <!-- Círculo principal -->
+                                    <circle cx="100" cy="126" r="66" fill="#FFFFFF" stroke="#FEBE10" stroke-width="6"/>
+                                    <!-- Banda diagonal azul -->
+                                    <path d="M53 82 L147 170" stroke="#00529F" stroke-width="18" stroke-linecap="round"/>
+                                    <!-- Monograma MCF -->
+                                    <text x="100" y="138" text-anchor="middle" fill="#0A1128" font-family="Montserrat, sans-serif" font-weight="900" font-size="38" letter-spacing="-1">MCF</text>
+                                </svg>
+
+                                <div class="mt-2 flex items-center gap-2 text-xs font-semibold text-madrid-gold bg-black/35 px-3 py-1 rounded-full backdrop-blur-sm">
+                                    <i class="fas fa-star"></i> "Hasta el final, vamos Real"
+                                </div>
+                            </div>
+
+                            <!-- Pie de tarjeta con datos institucionales -->
+                            <div class="grid grid-cols-3 text-center pt-2 border-t border-slate-300 text-xs">
+                                <div>
+                                    <span class="text-slate-500 block font-medium">Ciudad</span>
+                                    <strong class="font-display font-extrabold text-sm text-madrid-dark">Madrid 🇪🇸</strong>
+                                </div>
+                                <div class="border-x border-slate-300">
+                                    <span class="text-slate-500 block font-medium">Color</span>
+                                    <strong class="font-display font-extrabold text-sm text-madrid-dark">Blanco Real</strong>
+                                </div>
+                                <div>
+                                    <span class="text-slate-500 block font-medium">Títulos Totales</span>
+                                    <strong class="font-display font-extrabold text-sm text-madrid-blue">+105 Oficiales</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN HISTORIA & MÍSTICA ==================== -->
+    <section id="historia" class="py-20 sm:py-28 bg-madrid-navy/60 border-y border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal max-w-3xl mb-14">
+                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Leyenda Centenaria</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+                    Más de un siglo marcando la <span class="gold-gradient-text">historia del fútbol</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-7 space-y-6 text-slate-300 text-base sm:text-lg leading-relaxed reveal">
+                    <p>
+                        Fundado oficialmente el <strong class="text-madrid-gold">6 de marzo de 1902</strong> como Madrid Foot-Ball Club, la entidad recibió el título de <strong class="text-white">"Real"</strong> en 1920 de manos del rey Alfonso XIII, incorporando la corona a su escudo y definiendo para siempre su identidad señorial y ganadora.
+                    </p>
+                    <p>
+                        Bajo la presidencia visionaria de <strong class="text-white">Santiago Bernabéu</strong> en la década de 1950, el club construyó un estadio monumental y lideró la creación de la <strong class="text-white">Copa de Europa</strong>, conquistando las cinco primeras ediciones consecutivas (1956–1960) con leyendas eternas como Alfredo Di Stéfano, Ferenc Puskás y Paco Gento.
+                    </p>
+                    <p>
+                        En el siglo XXI, el Real Madrid ha vuelto a reinar con puño de hierro en Europa, sumando múltiples Copas de Europa con generaciones inolvidables y renovando su plantilla con talentos generacionales como <strong class="text-madrid-gold">Eduardo Camavinga</strong>, Vinícius Jr., Jude Bellingham y Federico Valverde.
+                    </p>
+                </div>
+
+                <!-- Tarjetas de Pilares del Club -->
+                <div class="lg:col-span-5 space-y-4 reveal">
+                    <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-white text-lg">Estadio Santiago Bernabéu</h3>
+                                <p class="text-sm text-slate-400 mt-1">Inaugurado en 1947 y transformado en un icono arquitectónico del siglo XXI con techo retráctil y césped hipogeo.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-white text-lg">El Gen de las Remontadas</h3>
+                                <p class="text-sm text-slate-400 mt-1">Noches mágicas de Champions League donde el equipo nunca se rinde hasta el pitido final del árbitro.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-madrid-card border border-white/10 hover:border-madrid-gold/40 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-white text-lg">Propiedad de sus Socios</h3>
+                                <p class="text-sm text-slate-400 mt-1">Pertenece íntegramente a sus cerca de 100.000 socios, manteniendo intacta su independencia institucional.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN ERAS DORADAS ==================== -->
+    <section id="eras" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Dinastías Blancas</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+                    Tres Eras <span class="gold-gradient-text">Inmortales</span>
+                </h2>
+                <p class="text-slate-400 mt-3 text-base sm:text-lg">
+                    Generaciones de futbolistas que definieron épocas enteras y elevaron el listón de la exigencia mundial.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Era 1 -->
+                <article class="reveal group rounded-3xl bg-madrid-card border border-white/10 hover:border-madrid-gold/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-madrid-gold/15 text-madrid-gold font-display font-bold text-xs tracking-wider">1955 — 1966</span>
+                            <div class="w-11 h-11 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center font-display font-black text-sm">
+                                5x
+                            </div>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-madrid-gold transition-colors">El Madrid de Di Stéfano</h3>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-1">Los Fundadores del Mito Europeo</p>
+                        
+                        <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
+                            Con Alfredo Di Stéfano, Puskás, Kopa y Gento (único jugador con 6 Copas de Europa en esa etapa), el Real Madrid conquistó las primeras 5 Copas de Europa seguidas y la primera Copa Intercontinental en 1960.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                        <span><strong class="text-white font-bold">6</strong> Copas de Europa</span>
+                        <span class="text-madrid-gold font-semibold">La Saeta Rubia</span>
+                    </div>
+                </article>
+
+                <!-- Era 2 -->
+                <article class="reveal group rounded-3xl bg-gradient-to-b from-madrid-card to-[#162347] border-2 border-madrid-gold/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-2xl shadow-madrid-gold/10 relative">
+                    <div class="absolute -top-3.5 right-6 bg-madrid-gold text-madrid-dark font-display font-extrabold text-[11px] uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                        Hegemonía Moderna
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-madrid-gold/20 text-madrid-gold font-display font-bold text-xs tracking-wider">2014 — 2024</span>
+                            <div class="w-11 h-11 rounded-2xl bg-madrid-gold/20 text-madrid-gold flex items-center justify-center text-lg">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-madrid-gold transition-colors">De la Décima a la 15ª</h3>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-madrid-gold/80 mt-1">6 Champions en 10 Años</p>
+                        
+                        <p class="text-slate-200 text-sm sm:text-base mt-4 leading-relaxed">
+                            Desde el cabezazo de Ramos en Lisboa y las tres Champions seguidas de Zidane (2016–2018), hasta las épicas conquistas de 2022 y 2024 donde Modrić, Kroos, Carvajal, Vinícius y Camavinga hicieron historia.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between text-xs text-slate-300">
+                        <span><strong class="text-madrid-gold font-bold">6</strong> Champions en una década</span>
+                        <span class="text-madrid-gold font-semibold">2014–2024</span>
+                    </div>
+                </article>
+
+                <!-- Era 3 -->
+                <article class="reveal group rounded-3xl bg-madrid-card border border-white/10 hover:border-blue-500/50 p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="px-3.5 py-1 rounded-full bg-blue-500/20 text-blue-300 font-display font-bold text-xs tracking-wider">1998 — 2002</span>
+                            <div class="w-11 h-11 rounded-2xl bg-madrid-blue/40 text-blue-300 flex items-center justify-center font-display font-black text-sm border border-blue-400/30">
+                                3x
+                            </div>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white group-hover:text-blue-400 transition-colors">La Séptima a la Novena</h3>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-1">El Regreso al Trono Continental</p>
+                        
+                        <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
+                            Tras 32 años de espera, el gol de Mijatović en Ámsterdam (1998) devolvió la Copa de Europa a Madrid, seguido por la Octava en París y la Novena en Glasgow con la inolvidable volea de Zinedine Zidane.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                        <span><strong class="text-white font-bold">Centenario</strong> en 2002</span>
+                        <span class="text-blue-400 font-semibold">Volea de Zidane</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN PALMARÉS ==================== -->
+    <section id="palmares" class="py-20 sm:py-28 bg-madrid-navy/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+                <div>
+                    <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Sala de Juntas & Museo</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+                        Palmarés <span class="gold-gradient-text">Inigualable</span>
+                    </h2>
+                </div>
+                <p class="text-slate-400 max-w-md text-sm sm:text-base">
+                    Ningún otro club en el planeta iguala el museo de trofeos internacionales y nacionales del Real Madrid C.F.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Trofeo 1 -->
+                <div class="reveal rounded-2xl bg-gradient-to-br from-madrid-card to-madrid-dark border border-madrid-gold/40 p-6 relative overflow-hidden group hover:border-madrid-gold transition-all">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-madrid-gold">15x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">UEFA Champions League</h3>
+                    <p class="text-xs text-slate-400 mt-1">Récord histórico mundial</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-madrid-goldLight text-xs font-semibold">1956–2024</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 2 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-white">36x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">LaLiga Española</h3>
+                    <p class="text-xs text-slate-400 mt-1">Club más laureado de España</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">Campeonato Nacional</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 3 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-white">9x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">Campeón del Mundo</h3>
+                    <p class="text-xs text-slate-400 mt-1">5 Mundiales Clubes + 4 Intercontinentales</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">FIFA / UEFA-CONMEBOL</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 4 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-white">6x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">Supercopa de Europa</h3>
+                    <p class="text-xs text-slate-400 mt-1">Récord absoluto UEFA</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">2002–2024</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 5 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-white">20x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">Copa del Rey</h3>
+                    <p class="text-xs text-slate-400 mt-1">Torneo del KO español</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">1905–2023</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 6 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-white">13x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">Supercopa de España</h3>
+                    <p class="text-xs text-slate-400 mt-1">Trofeo RFEF</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-xs font-semibold">1988–2024</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 7 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-blue-400/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-shield"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-blue-400">2x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">Copa de la UEFA</h3>
+                    <p class="text-xs text-slate-400 mt-1">Bicampeón consecutivo</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-blue-500/15 text-blue-300 text-xs font-semibold">1985 • 1986</span>
+                    </div>
+                </div>
+
+                <!-- Trofeo 8 -->
+                <div class="reveal rounded-2xl bg-madrid-card border border-white/10 p-6 hover:border-madrid-gold/50 transition-all group">
+                    <div class="flex items-start justify-between">
+                        <div class="w-12 h-12 rounded-2xl bg-madrid-gold/15 text-madrid-gold flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <span class="font-display font-black text-3xl text-madrid-gold">1x</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-5">Trofeo FIFA Siglo XX</h3>
+                    <p class="text-xs text-slate-400 mt-1">Otorgado en el año 2000</p>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-madrid-goldLight text-xs font-semibold">Único en el mundo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN ADN & RADAR INTERACTIVO DEL CLUB ==================== -->
+    <section id="adn" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Identidad Competitiva</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+                    ADN Madridista y <span class="gold-gradient-text">Radar del Club</span>
+                </h2>
+            </div>
+
+            <!-- Contenedor Principal: Radar SVG Interactivo + Barras de Identidad -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-madrid-card/70 border border-white/10 rounded-3xl p-6 sm:p-10 reveal">
+                
+                <!-- Gráfico Radar SVG Interactivo -->
+                <div class="lg:col-span-6 flex flex-col items-center">
+                    <div class="inline-flex p-1 rounded-xl bg-madrid-dark border border-white/10 mb-6">
+                        <button type="button" onclick="updateClubRadar('champions')" id="btn-club-champions" class="club-role-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider bg-madrid-gold text-madrid-dark transition-all">
+                            Noches de Champions
+                        </button>
+                        <button type="button" onclick="updateClubRadar('liga')" id="btn-club-liga" class="club-role-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white transition-all">
+                            Regularidad en Liga
+                        </button>
+                    </div>
+
+                    <div class="relative w-full max-w-[360px] aspect-square flex items-center justify-center">
+                        <svg id="club-radar-svg" viewBox="0 0 360 360" class="w-full h-full overflow-visible">
+                            <g stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="none">
+                                <polygon points="180,40 301,110 301,250 180,320 59,250 59,110" />
+                                <polygon points="180,75 271,127.5 271,232.5 180,285 89,232.5 89,127.5" />
+                                <polygon points="180,110 240.5,145 240.5,215 180,250 119.5,215 119.5,145" />
+                                <polygon points="180,145 210,162.5 210,197.5 180,215 150,197.5 150,162.5" />
+                                <line x1="180" y1="40" x2="180" y2="320" />
+                                <line x1="59" y1="110" x2="301" y2="250" />
+                                <line x1="301" y1="110" x2="59" y2="250" />
+                            </g>
+
+                            <polygon id="club-radar-polygon" points="180,44 298,112 293,245 180,312 63,247 63,112" fill="rgba(254, 190, 16, 0.25)" stroke="#FEBE10" stroke-width="3" class="transition-all duration-500 ease-out" />
+                            <g id="club-radar-dots" fill="#FEBE10" stroke="#050914" stroke-width="2"></g>
+
+                            <text x="180" y="24" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">MENTALIDAD</text>
+                            <text x="312" y="106" text-anchor="start" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">REMONTADAS</text>
+                            <text x="312" y="262" text-anchor="start" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">TRANSICIÓN</text>
+                            <text x="180" y="344" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">CALIDAD TÉCNICA</text>
+                            <text x="48" y="262" text-anchor="end" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">BERNABÉU</text>
+                            <text x="48" y="106" text-anchor="end" fill="#F8FAFC" font-size="11" font-weight="700" font-family="Montserrat, sans-serif">HISTORIA</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Barras de Progreso Detalladas -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div>
+                        <h3 id="club-role-title" class="font-display font-extrabold text-xl sm:text-2xl text-white">Modo: Noches Mágicas de Champions</h3>
+                        <p id="club-role-desc" class="text-sm text-slate-400 mt-1">
+                            Cuando suena el himno de la Champions League en el Santiago Bernabéu, el equipo despliega una mística competitiva única en el deporte mundial.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-2" id="club-bars-list"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN CURIOSIDADES & QUIZ DEL CLUB ==================== -->
+    <section id="trivia" class="py-20 sm:py-28 bg-madrid-navy/60 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-madrid-gold font-display font-bold text-xs uppercase tracking-[0.25em]">Cultura Blanca</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+                    Curiosidades & <span class="gold-gradient-text">Quiz Madridista</span>
+                </h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Toca o pasa el cursor sobre las tarjetas para descubrir secretos del club y demuestra cuánto sabes del Real Madrid.
+                </p>
+            </div>
+
+            <!-- 3 Tarjetas Flip Interactivas -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 reveal">
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-madrid-card to-madrid-navy border border-madrid-gold/40 p-7 flex flex-col justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-madrid-gold">Curiosidad #01</span>
+                            <div>
+                                <i class="fas fa-tshirt text-3xl text-madrid-gold mb-3"></i>
+                                <h3 class="font-display font-extrabold text-xl text-white">Inspiración Inglesa</h3>
+                            </div>
+                            <span class="text-xs text-slate-400 flex items-center gap-1.5"><i class="fas fa-sync-alt"></i> Toca para girar</span>
+                        </div>
+                        <div class="flip-card-back bg-madrid-gold text-madrid-dark p-7 flex flex-col justify-center">
+                            <h4 class="font-display font-black text-lg mb-2">El Blanco del Corinthian F.C.</h4>
+                            <p class="text-sm font-medium leading-relaxed">
+                                Los fundadores eligieron vestir completamente de blanco en 1902 inspirándose en el legendario club amateur inglés Corinthian F.C., célebre por su juego limpio y elegancia deportiva.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-madrid-card to-madrid-navy border border-blue-400/40 p-7 flex flex-col justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Curiosidad #02</span>
+                            <div>
+                                <i class="fas fa-chess-king text-3xl text-blue-400 mb-3"></i>
+                                <h3 class="font-display font-extrabold text-xl text-white">El Dorsal #6</h3>
+                            </div>
+                            <span class="text-xs text-slate-400 flex items-center gap-1.5"><i class="fas fa-sync-alt"></i> Toca para girar</span>
+                        </div>
+                        <div class="flip-card-back bg-madrid-blue text-white p-7 flex flex-col justify-center border border-blue-300/40">
+                            <h4 class="font-display font-black text-lg mb-2">De Nacho a Camavinga</h4>
+                            <p class="text-sm leading-relaxed">
+                                El dorsal #6 del Real Madrid fue defendido durante años por canteranos históricos como Nacho Fernández, Fernando Redondo o Iván Helguera antes de pasar a manos de Eduardo Camavinga.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card h-64 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-gradient-to-br from-madrid-card to-madrid-navy border border-emerald-400/40 p-7 flex flex-col justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Curiosidad #03</span>
+                            <div>
+                                <i class="fas fa-music text-3xl text-emerald-400 mb-3"></i>
+                                <h3 class="font-display font-extrabold text-xl text-white">El Himno de la Décima</h3>
+                            </div>
+                            <span class="text-xs text-slate-400 flex items-center gap-1.5"><i class="fas fa-sync-alt"></i> Toca para girar</span>
+                        </div>
+                        <div class="flip-card-back bg-slate-100 text-madrid-dark p-7 flex flex-col justify-center">
+                            <h4 class="font-display font-black text-lg mb-2">Compuesto por RedOne</h4>
+                            <p class="text-sm font-medium leading-relaxed">
+                                Tras conquistar la Décima Copa de Europa en 2014, el club estrenó "Hala Madrid y nada más", compuesto por el productor RedOne y cantado a capela por toda la plantilla blanca.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Interactivo del Real Madrid -->
+            <div class="max-w-3xl mx-auto rounded-3xl bg-madrid-card border border-madrid-gold/30 p-6 sm:p-10 shadow-2xl reveal">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-madrid-gold text-madrid-dark flex items-center justify-center font-display font-black">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-lg sm:text-xl text-white">Desafío Real Madrid</h3>
+                            <span id="quiz-progress" class="text-xs text-madrid-gold font-semibold">Pregunta 1 de 4</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 block">Puntuación</span>
+                        <span id="quiz-score" class="font-display font-black text-xl text-madrid-gold">0 / 4</span>
+                    </div>
+                </div>
+
+                <div id="quiz-body">
+                    <h4 id="quiz-question" class="font-display font-bold text-lg sm:text-xl text-white mb-6">
+                        Cargando pregunta...
+                    </h4>
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                    <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl text-sm font-medium"></div>
+                    <div class="mt-6 flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-madrid-gold text-madrid-dark font-display font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition-colors">
+                            Siguiente Pregunta <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-result" class="hidden text-center py-6 space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-madrid-gold/20 text-madrid-gold flex items-center justify-center text-3xl mx-auto">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h4 id="result-title" class="font-display font-black text-2xl text-white">¡Quiz Completado!</h4>
+                    <p id="result-message" class="text-slate-300 text-sm sm:text-base max-w-md mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-madrid-gold text-madrid-dark font-display font-bold text-xs uppercase tracking-wider hover:bg-amber-400 transition-colors">
+                            <i class="fas fa-redo mr-1.5"></i> Volver a Jugar
+                        </button>
+                        <a href="index.html" class="px-6 py-3 rounded-xl bg-white/10 text-white border border-white/15 font-display font-bold text-xs uppercase tracking-wider hover:bg-white/20 transition-colors">
+                            ← Ir a Camavinga #6
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-madrid-dark border-t border-white/10 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-madrid-gold to-amber-600 flex items-center justify-center text-madrid-dark font-display font-black text-xl">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-white tracking-wider text-lg block">REAL MADRID C.F.</span>
+                        <span class="text-xs text-slate-400">Página Tributo del Club • Reyes de Europa</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center items-center gap-5 text-sm text-slate-400">
+                    <a href="#inicio" class="hover:text-madrid-gold transition-colors">Inicio</a>
+                    <a href="#historia" class="hover:text-madrid-gold transition-colors">Historia</a>
+                    <a href="#palmares" class="hover:text-madrid-gold transition-colors">Palmarés</a>
+                    <a href="index.html" class="px-4 py-2 rounded-full bg-madrid-gold/15 border border-madrid-gold/40 text-madrid-gold hover:bg-madrid-gold hover:text-madrid-dark font-display font-bold text-xs uppercase tracking-wider transition-all">
+                        ← Volver a Camavinga #6
+                    </a>
+                    <a href="https://neutraal1.github.io/haiga/" target="_blank" rel="noopener noreferrer" class="hover:text-madrid-gold transition-colors text-xs underline">
+                        GitHub Pages
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Tributo Fan al Real Madrid C.F. & Eduardo Camavinga (#6).</p>
+                <p class="text-slate-400">Sitio informativo no oficial creado con fines de homenaje deportivo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS INTERACTIVOS ==================== -->
+    <script>
+        // 1. Menú Móvil Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Animación Reveal al hacer Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. Gráfico Radar Interactivo del Club
+        const clubProfiles = {
+            champions: {
+                title: 'Modo: Noches Mágicas de Champions',
+                desc: 'Cuando suena el himno de la Champions League en el Santiago Bernabéu, el equipo despliega una mística competitiva única en el deporte mundial.',
+                stats: [
+                    { label: 'Mentalidad Ganadora', value: 99 },
+                    { label: 'Capacidad de Remontada', value: 98 },
+                    { label: 'Transición Ofensiva', value: 95 },
+                    { label: 'Calidad Técnica', value: 94 },
+                    { label: 'Factor Santiago Bernabéu', value: 99 },
+                    { label: 'Peso Histórico', value: 100 }
+                ]
+            },
+            liga: {
+                title: 'Modo: Regularidad en LaLiga',
+                desc: 'Solidez defensiva, control del ritmo de partido y pegada decisiva a lo largo de las 38 jornadas del campeonato nacional.',
+                stats: [
+                    { label: 'Mentalidad Ganadora', value: 95 },
+                    { label: 'Capacidad de Remontada', value: 92 },
+                    { label: 'Transición Ofensiva', value: 94 },
+                    { label: 'Calidad Técnica', value: 96 },
+                    { label: 'Factor Santiago Bernabéu', value: 96 },
+                    { label: 'Peso Histórico', value: 98 }
+                ]
+            }
+        };
+
+        const radarAngles = [
+            -Math.PI / 2,
+            -Math.PI / 6,
+            Math.PI / 6,
+            Math.PI / 2,
+            (5 * Math.PI) / 6,
+            -(5 * Math.PI) / 6
+        ];
+
+        function updateClubRadar(modeKey) {
+            const profile = clubProfiles[modeKey];
+            if (!profile) return;
+
+            document.querySelectorAll('.club-role-btn').forEach(btn => {
+                btn.classList.remove('bg-madrid-gold', 'text-madrid-dark');
+                btn.classList.add('text-slate-300');
+            });
+            const activeBtn = document.getElementById(`btn-club-${modeKey}`);
+            activeBtn.classList.add('bg-madrid-gold', 'text-madrid-dark');
+            activeBtn.classList.remove('text-slate-300');
+
+            document.getElementById('club-role-title').textContent = profile.title;
+            document.getElementById('club-role-desc').textContent = profile.desc;
+
+            const cx = 180, cy = 180, maxR = 140;
+            const points = [];
+            const dotsGroup = document.getElementById('club-radar-dots');
+            dotsGroup.innerHTML = '';
+
+            profile.stats.forEach((stat, i) => {
+                const ratio = stat.value / 100;
+                const x = cx + maxR * ratio * Math.cos(radarAngles[i]);
+                const y = cy + maxR * ratio * Math.sin(radarAngles[i]);
+                points.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', x.toFixed(1));
+                circle.setAttribute('cy', y.toFixed(1));
+                circle.setAttribute('r', '5');
+                dotsGroup.appendChild(circle);
+            });
+
+            document.getElementById('club-radar-polygon').setAttribute('points', points.join(' '));
+
+            const barsList = document.getElementById('club-bars-list');
+            barsList.innerHTML = profile.stats.map(stat => `
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                        <span class="text-slate-200">${stat.label}</span>
+                        <span class="font-display font-extrabold text-madrid-gold">${stat.value} / 100</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-madrid-dark rounded-full overflow-hidden border border-white/5">
+                        <div class="h-full bg-gradient-to-r from-madrid-gold to-amber-400 rounded-full transition-all duration-500" style="width: ${stat.value}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        updateClubRadar('champions');
+
+        // 4. Quiz Interactivo del Real Madrid
+        const quizData = [
+            {
+                question: "¿En qué año fue fundado oficialmente el Real Madrid Club de Fútbol?",
+                options: ["1899", "1902", "1910", "1920"],
+                correct: 1,
+                explanation: "¡Correcto! El club fue fundado el 6 de marzo de 1902 y recibió el título de 'Real' en 1920."
+            },
+            {
+                question: "¿Cuántas UEFA Champions League / Copas de Europa ha ganado el Real Madrid?",
+                options: ["12", "13", "14", "15"],
+                correct: 3,
+                explanation: "¡Exacto! Con la conquistada en Wembley en 2024, el Real Madrid suma 15 Copas de Europa."
+            },
+            {
+                question: "¿En qué año debutó Eduardo Camavinga con el Real Madrid marcando gol a los 6 minutos?",
+                options: ["2020", "2021", "2022", "2023"],
+                correct: 1,
+                explanation: "¡Muy bien! Debutó en septiembre de 2021 ante el Celta de Vigo en el Santiago Bernabéu con gol incluido."
+            },
+            {
+                question: "¿Qué galardón exclusivo recibió el Real Madrid por parte de la FIFA en el año 2000?",
+                options: ["Mejor Estadio del Mundo", "Mejor Club del Siglo XX", "Club Más Antiguo", "Mejor Cantera"],
+                correct: 1,
+                explanation: "¡Así es! La FIFA lo distinguió en diciembre del año 2000 como el Mejor Club del Siglo XX."
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const q = quizData[currentQuestionIdx];
+            document.getElementById('quiz-progress').textContent = `Pregunta ${currentQuestionIdx + 1} de ${quizData.length}`;
+            document.getElementById('quiz-question').textContent = q.question;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button type="button" onclick="selectAnswer(${idx})" class="quiz-opt-btn text-left p-4 rounded-xl bg-madrid-dark border border-white/10 hover:border-madrid-gold/60 text-slate-200 font-medium text-sm sm:text-base transition-all flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-white/5 text-madrid-gold font-display font-bold text-xs flex items-center justify-center shrink-0">
+                        ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (answered) return;
+            answered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            const feedback = document.getElementById('quiz-feedback');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.classList.remove('border-white/10', 'bg-madrid-dark');
+                    btn.classList.add('bg-emerald-500/20', 'border-emerald-400', 'text-white');
+                } else if (idx === selectedIdx && selectedIdx !== q.correct) {
+                    btn.classList.remove('border-white/10', 'bg-madrid-dark');
+                    btn.classList.add('bg-red-500/20', 'border-red-400', 'text-red-200');
+                }
+            });
+
+            if (selectedIdx === q.correct) {
+                score++;
+                document.getElementById('quiz-score').textContent = `${score} / ${quizData.length}`;
+                feedback.className = 'mt-5 p-4 rounded-xl text-sm font-medium bg-emerald-500/15 border border-emerald-500/30 text-emerald-200';
+            } else {
+                feedback.className = 'mt-5 p-4 rounded-xl text-sm font-medium bg-red-500/15 border border-red-500/30 text-red-200';
+            }
+
+            feedback.textContent = q.explanation;
+            feedback.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.innerHTML = currentQuestionIdx < quizData.length - 1 
+                ? 'Siguiente Pregunta <i class="fas fa-arrow-right ml-1"></i>' 
+                : 'Ver Resultado Final <i class="fas fa-flag-checkered ml-1"></i>';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showFinalResult();
+            }
+        }
+
+        function showFinalResult() {
+            document.getElementById('quiz-body').classList.add('hidden');
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+
+            const title = document.getElementById('result-title');
+            const msg = document.getElementById('result-message');
+
+            if (score === quizData.length) {
+                title.textContent = `¡Pleno Madridista! (${score}/${quizData.length})`;
+                msg.textContent = '¡Hala Madrid! Conoces la historia del club mejor que nadie.';
+            } else if (score >= 2) {
+                title.textContent = `¡Buen Resultado! (${score}/${quizData.length})`;
+                msg.textContent = 'Demuestras un gran conocimiento sobre los Reyes de Europa.';
+            } else {
+                title.textContent = `¡Sigue Aprendiendo! (${score}/${quizData.length})`;
+                msg.textContent = 'Repasa las eras doradas y el palmarés arriba e inténtalo de nuevo.';
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIdx = 0;
+            score = 0;
+            document.getElementById('quiz-score').textContent = `0 / ${quizData.length}`;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-body').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
